@@ -3691,11 +3691,16 @@
                 <textarea class="form-textarea" id="enquiryDetails" name="details" required placeholder="Share your product concept, goals, or target timeline..."></textarea>
               </div>
 
-              <button type="submit" class="form-submit-btn" style="width: 100%; margin-top: 2px;">
+              <button type="submit" id="directEnquirySubmitBtn" class="form-submit-btn" style="width: 100%; margin-top: 2px;">
                 <span>Send Direct Proposal</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
               </button>
             </form>
+
+            <div id="directEnquiryConfirmation" role="status" aria-live="polite" style="display: none; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); background: #ECFDF5; border: 1px solid #6EE7B7; color: #065F46; font-size: 0.84rem; font-weight: 600; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span id="directEnquiryConfirmationText">Proposal sent! A confirmation has been dispatched to Anand.</span>
+            </div>
 
             <div class="direct-enquiry-fallback">
               <span>Direct email: <strong style="font-family: var(--font-mono); color: #1E1512;">anand.com@gmail.com</strong></span>
@@ -5588,15 +5593,7 @@
           const mods = Array.isArray(lead.modules) ? lead.modules : [];
           const modHtml = mods.map(m => `<span style="display:inline-block; background: rgba(137,81,41,0.1); color: #895129; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; margin: 2px 4px 2px 0;">${escapeHtml(m)}</span>`).join('');
           const notesHtml = lead.projectNotes ? `<div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(137,81,41,0.18); color: #4A3B32; font-size: 0.79rem;"><strong>Notes:</strong> ${escapeHtml(lead.projectNotes)}</div>` : '';
-          const toAddr = Array.isArray(lead.to) ? lead.to.join(', ') : (lead.to || 'anand.com@gmail.com');
-          const msgSubject = (lead.message && lead.message.subject) ? lead.message.subject : '';
-          const deliveryState = (lead.delivery && lead.delivery.state) ? String(lead.delivery.state) : '';
-          const emailMetaHtml = msgSubject ? `
-            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(137,81,41,0.16); font-size: 0.75rem; color: #4A3B32;">
-              <div><strong>Email To:</strong> <span style="font-family: var(--font-mono);">${escapeHtml(toAddr)}</span>${deliveryState ? ` &bull; <span style="font-family: var(--font-mono); font-weight: 700; color: ${deliveryState === 'ERROR' ? '#B91C1C' : '#065F46'};">${escapeHtml(deliveryState)}</span>` : ''}</div>
-              <div style="margin-top: 2px;"><strong>Subject:</strong> ${escapeHtml(msgSubject)}</div>
-            </div>
-          ` : '';
+          const sourceLabel = lead.source ? ` &bull; ${escapeHtml(lead.source)}` : '';
           return `
             <div class="admin-lead-item">
               <div class="admin-lead-header">
@@ -5608,9 +5605,8 @@
               </div>
               <div style="margin: 4px 0;">${modHtml}</div>
               ${notesHtml}
-              ${emailMetaHtml}
               <div style="margin-top: 5px; font-family: var(--font-mono); font-size: 0.7rem; color: #78665B;">
-                Submitted: ${escapeHtml(lead.createdAtFormatted || 'Just now')}
+                Submitted: ${escapeHtml(lead.createdAtFormatted || 'Just now')}${sourceLabel}
               </div>
             </div>
           `;
@@ -6091,13 +6087,16 @@
       renderProjects(category);
     }
 
-    // --- Direct Founder Enquiry Form (Mailto Launch) ---
-    function handleDirectEnquirySubmit(e) {
+    // --- Direct Founder Enquiry Form (Serverless SMTP Dispatch + Firestore Log) ---
+    async function handleDirectEnquirySubmit(e) {
       e.preventDefault();
       const nameInput = document.getElementById('enquiryName');
       const emailInput = document.getElementById('enquiryEmail');
       const serviceInput = document.getElementById('enquiryService');
       const detailsInput = document.getElementById('enquiryDetails');
+      const submitBtn = document.getElementById('directEnquirySubmitBtn');
+      const confirmBanner = document.getElementById('directEnquiryConfirmation');
+      const confirmText = document.getElementById('directEnquiryConfirmationText');
 
       const name = nameInput ? nameInput.value.trim() : '';
       const email = emailInput ? emailInput.value.trim() : '';
@@ -6111,33 +6110,79 @@
         return;
       }
 
-      const subject = `Direct Proposal Enquiry: ${service} — ${name}`;
-      const bodyLines = [
-        'Hi Anandovsky,',
-        '',
-        'I would like to submit a project enquiry:',
-        '',
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Service Needed: ${service}`,
-        '',
-        'Project Details:',
-        details,
-        '',
-        'Best regards,',
-        name
-      ];
-      const mailtoUrl = `mailto:anand.com@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+      if (confirmBanner) confirmBanner.style.display = 'none';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.75';
+      }
 
-      const mailLink = document.createElement('a');
-      mailLink.href = mailtoUrl;
-      mailLink.style.display = 'none';
-      document.body.appendChild(mailLink);
-      mailLink.click();
-      document.body.removeChild(mailLink);
+      const payload = {
+        name,
+        email,
+        service,
+        selectedModules: [service],
+        timeline: 'Direct Enquiry',
+        deliverables: details,
+        estimatedScope: service,
+        notes: details,
+        source: 'Direct Founder Channel'
+      };
 
-      if (typeof showToast === 'function') {
-        showToast('Opening email client for anand.com@gmail.com...');
+      try {
+        // Save lead in Firestore (best-effort so SMTP dispatch still runs even if rules/client offline)
+        if (typeof window.saveScopeLeadToFirestore === 'function') {
+          window.saveScopeLeadToFirestore({
+            clientName: name,
+            clientEmail: email,
+            modules: [service],
+            moduleIds: [],
+            estimatedWindow: 'Direct Enquiry',
+            deliverablesSummary: details,
+            projectNotes: details,
+            source: 'Direct Founder Channel'
+          }).catch(err => console.warn('[Firestore Direct Enquiry Warning]', err));
+        }
+
+        const res = await fetch('/api/send-scope', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) {
+          throw new Error((json && json.error) || 'Failed to send proposal email.');
+        }
+
+        if (confirmBanner && confirmText) {
+          confirmBanner.style.background = '#ECFDF5';
+          confirmBanner.style.borderColor = '#6EE7B7';
+          confirmBanner.style.color = '#065F46';
+          confirmText.textContent = 'Proposal sent! A confirmation has been dispatched to Anand.';
+          confirmBanner.style.display = 'flex';
+        }
+        if (typeof showToast === 'function') {
+          showToast('Proposal sent to anand.com@gmail.com!');
+        }
+        const formEl = document.getElementById('directEnquiryForm');
+        if (formEl) formEl.reset();
+        if (isAdminLoggedIn()) loadRecentScopeLeads();
+      } catch (err) {
+        console.warn('[Direct Enquiry Send Error]', err);
+        if (confirmBanner && confirmText) {
+          confirmBanner.style.background = '#FEF2F2';
+          confirmBanner.style.borderColor = '#FCA5A5';
+          confirmBanner.style.color = '#B91C1C';
+          confirmText.textContent = 'Unable to send proposal right now: ' + (err && err.message ? err.message : 'Please try copying anand.com@gmail.com below.');
+          confirmBanner.style.display = 'flex';
+        }
+        if (typeof showToast === 'function') {
+          showToast('Could not dispatch proposal email. Please check details and retry.');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+        }
       }
     }
 
@@ -7379,72 +7424,51 @@
         submitBtn.style.opacity = '0.75';
       }
 
-      const subject = `Scope Builder Lead: ${scope.modules.join(' + ')} (${scope.estimatedWindow}) — ${clientName}`;
-      const textLines = [
-        'New Scope Builder submission from Anandovsky Studio:',
-        '',
-        `Client Name: ${clientName}`,
-        `Client Email: ${clientEmail}`,
-        `Selected Modules: ${scope.modules.join(', ')}`,
-        `Total Estimated Sprint Window: ${scope.estimatedWindow}`,
-        '',
-        'Phase-by-Phase Deliverables:',
-        scope.deliverables,
-        '',
-        `Project Notes: ${projectNotes || 'None provided'}`
-      ];
-      const textBody = textLines.join('\n');
-
-      const phasesHtml = (scope.selectedDetails || []).map(mod => `
-        <div style="margin-bottom: 12px; padding: 12px; background: #FAF7F2; border-left: 3px solid #895129;">
-          <strong>${escapeHtml(mod.title)} (${escapeHtml(mod.windowLabel)})</strong>
-          <ul style="margin: 6px 0 0 18px; padding: 0;">
-            ${mod.phases.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
-          </ul>
-        </div>
-      `).join('');
-
-      const htmlBody = `
-        <div style="font-family: Arial, sans-serif; color: #1E1512; max-width: 640px;">
-          <h2 style="color: #895129; margin-bottom: 8px;">New Scope Builder Lead</h2>
-          <p style="margin: 0 0 12px 0;">A visitor submitted a sprint scope configuration on <strong>smicky-web1</strong>.</p>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
-            <tr><td style="padding: 6px 0; font-weight: bold;">Client Name:</td><td>${escapeHtml(clientName)}</td></tr>
-            <tr><td style="padding: 6px 0; font-weight: bold;">Client Email:</td><td>${escapeHtml(clientEmail)}</td></tr>
-            <tr><td style="padding: 6px 0; font-weight: bold;">Selected Modules:</td><td>${escapeHtml(scope.modules.join(', '))}</td></tr>
-            <tr><td style="padding: 6px 0; font-weight: bold;">Estimated Sprint Window:</td><td><strong>${escapeHtml(scope.estimatedWindow)}</strong></td></tr>
-          </table>
-          <h3 style="color: #895129; margin-bottom: 8px;">Phase-by-Phase Deliverables</h3>
-          ${phasesHtml}
-          <p style="margin-top: 14px;"><strong>Project Notes:</strong> ${escapeHtml(projectNotes || 'None provided')}</p>
-        </div>
-      `;
+      const leadData = {
+        name: clientName,
+        email: clientEmail,
+        service: scope.modules.join(', '),
+        selectedModules: scope.modules,
+        timeline: scope.estimatedWindow,
+        deliverables: scope.deliverables,
+        estimatedScope: `${scope.modules.join(' + ')} (${scope.estimatedWindow})`,
+        notes: projectNotes,
+        source: 'Scope Builder'
+      };
 
       try {
         if (typeof window.saveScopeLeadToFirestore !== 'function') {
           await new Promise(r => setTimeout(r, 700));
         }
-        if (typeof window.saveScopeLeadToFirestore !== 'function') {
-          throw new Error('Firebase Firestore SDK is not ready yet. Please refresh and try again.');
-        }
 
-        await window.saveScopeLeadToFirestore({
-          to: 'anand.com@gmail.com',
-          replyTo: clientEmail,
-          message: {
-            subject,
-            text: textBody,
-            html: htmlBody
-          },
-          clientName,
-          clientEmail,
-          modules: scope.modules,
-          moduleIds: scope.moduleIds,
-          estimatedWindow: scope.estimatedWindow,
-          deliverablesSummary: scope.deliverables,
-          projectNotes,
-          source: 'Scope Builder'
+        const firestorePromise = (typeof window.saveScopeLeadToFirestore === 'function')
+          ? window.saveScopeLeadToFirestore({
+              clientName,
+              clientEmail,
+              modules: scope.modules,
+              moduleIds: scope.moduleIds,
+              estimatedWindow: scope.estimatedWindow,
+              deliverablesSummary: scope.deliverables,
+              projectNotes,
+              source: 'Scope Builder'
+            }).catch(fsErr => {
+              console.warn('[Firestore Lead Save Error]', fsErr);
+              return null;
+            })
+          : Promise.resolve(null);
+
+        const emailPromise = fetch('/api/send-scope', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(leadData)
         });
+
+        const [, emailRes] = await Promise.all([firestorePromise, emailPromise]);
+        const emailJson = await emailRes.json().catch(() => ({}));
+
+        if (!emailRes.ok || !emailJson.success) {
+          throw new Error((emailJson && emailJson.error) || 'Email service returned an error.');
+        }
 
         if (confirmBanner && confirmText) {
           confirmBanner.style.background = '#ECFDF5';
@@ -7462,16 +7486,16 @@
           loadRecentScopeLeads();
         }
       } catch (err) {
-        console.warn('[Firestore Lead Save Error]', err);
+        console.warn('[Scope Submission Error]', err);
         if (confirmBanner && confirmText) {
           confirmBanner.style.background = '#FEF2F2';
           confirmBanner.style.borderColor = '#FCA5A5';
           confirmBanner.style.color = '#B91C1C';
-          confirmText.textContent = 'Unable to save scope to Firestore: ' + (err && err.message ? err.message : 'Please check connection/rules and retry.');
+          confirmText.textContent = 'Unable to send scope confirmation right now: ' + (err && err.message ? err.message : 'Please check connection and retry.');
           confirmBanner.style.display = 'flex';
         }
         if (typeof showToast === 'function') {
-          showToast('Could not save lead to Firestore. Please retry.');
+          showToast('Could not dispatch scope email. Please retry.');
         }
       } finally {
         if (submitBtn) {
