@@ -714,11 +714,25 @@
       margin-bottom: 22px;
     }
 
+    .service-title-group {
+      margin-bottom: 12px;
+    }
+
     .service-title {
       font-size: 1.28rem;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 12px;
+      margin-bottom: 0;
+      line-height: 1.3;
+    }
+
+    .service-subtitle {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 4px;
     }
 
     .service-description {
@@ -767,34 +781,34 @@
       font-weight: 600;
     }
 
-    /* Client Inquiry Form Layout - Rich Espresso Framing Card */
+    /* Client Inquiry Form Layout - Warm Sand-Tan Framing Card */
     .inquiry-split-layout {
-      background: linear-gradient(145deg, #1E1512 0%, #2A1D18 100%);
-      border: 1px solid rgba(217, 119, 6, 0.45);
+      background: linear-gradient(145deg, #D6B898 0%, #C8A882 100%);
+      border: 1px solid rgba(120, 72, 34, 0.28);
       border-radius: var(--radius-lg);
       padding: 48px;
-      box-shadow: 0 20px 50px rgba(30, 21, 18, 0.2), 0 0 35px rgba(217, 119, 6, 0.15);
+      box-shadow: 0 18px 44px rgba(44, 30, 26, 0.12), 0 0 28px rgba(217, 119, 6, 0.12);
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: 50px;
+      gap: 44px;
       align-items: center;
-      color: var(--text-on-espresso);
+      color: #1E1512;
     }
 
     .inquiry-info .section-tag {
-      color: var(--accent-gold-light);
+      color: #78350F;
     }
 
     .inquiry-info h3 {
       font-size: 1.95rem;
       font-weight: 800;
-      color: #FFFFFF;
+      color: #1E1512;
       margin-bottom: 14px;
       letter-spacing: -0.01em;
     }
 
     .inquiry-info p {
-      color: var(--text-on-espresso-subtle);
+      color: #2C1E1A;
       font-size: 0.95rem;
       line-height: 1.65;
       margin-bottom: 28px;
@@ -811,19 +825,131 @@
       align-items: center;
       gap: 12px;
       font-size: 0.88rem;
-      color: var(--text-on-espresso);
+      color: #1E1512;
+      font-weight: 500;
     }
 
     .trust-bullet-icon {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(245, 158, 11, 0.2);
-      color: var(--accent-gold-light);
+      background: rgba(120, 53, 15, 0.14);
+      border: 1px solid rgba(120, 53, 15, 0.24);
+      color: #78350F;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .direct-enquiry-card {
+      background: #FDFBD6;
+      border: 1px solid rgba(120, 72, 34, 0.22);
+      border-radius: var(--radius-md);
+      padding: 28px 28px 24px 28px;
+      box-shadow: 0 12px 32px rgba(44, 30, 26, 0.12);
+      color: #1E1512;
+    }
+
+    .direct-enquiry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(120, 72, 34, 0.14);
+    }
+
+    .direct-enquiry-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #1E1512;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .direct-enquiry-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #78350F;
+      background: rgba(217, 119, 6, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .direct-enquiry-card .inquiry-form {
+      gap: 14px;
+    }
+
+    .direct-enquiry-card .form-label {
+      color: #2C1E1A;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .direct-enquiry-card .form-input,
+    .direct-enquiry-card .form-select,
+    .direct-enquiry-card .form-textarea {
+      background: #FFFFFF;
+      border: 1px solid rgba(44, 30, 26, 0.18);
+      color: #1E1512;
+      padding: 10px 14px;
+    }
+
+    .direct-enquiry-card .form-input::placeholder,
+    .direct-enquiry-card .form-textarea::placeholder {
+      color: #8C7A6E;
+    }
+
+    .direct-enquiry-card .form-input:focus,
+    .direct-enquiry-card .form-select:focus,
+    .direct-enquiry-card .form-textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+    }
+
+    .direct-enquiry-card .form-select option {
+      background: #FFFFFF;
+      color: #1E1512;
+    }
+
+    .direct-enquiry-card .form-textarea {
+      min-height: 92px;
+    }
+
+    .direct-enquiry-fallback {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(120, 72, 34, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: #4A3B32;
+    }
+
+    .direct-enquiry-copy-btn {
+      background: rgba(217, 119, 6, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      color: #78350F;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .direct-enquiry-copy-btn:hover {
+      background: rgba(217, 119, 6, 0.22);
+      border-color: var(--accent-gold);
     }
 
     .inquiry-form {
@@ -2099,6 +2225,10 @@
         padding: 24px 14px;
       }
 
+      .direct-enquiry-card {
+        padding: 20px 16px;
+      }
+
       .dashboard-shell {
         padding: 18px 12px;
       }
@@ -3016,39 +3146,51 @@
             </div>
           </div>
 
-          <!-- Direct Email Proposal Card -->
-          <div class="direct-email-card" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(217, 119, 6, 0.35); border-radius: var(--radius-md); padding: 36px 32px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);">
-            <div style="display: flex; align-items: center; gap: 14px;">
-              <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(217, 119, 6, 0.15); border: 1px solid var(--accent-gold); color: var(--accent-gold-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </div>
-              <div>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-gold-light); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 2px;">Direct Founder Channel</span>
-                <h4 style="color: #FFFFFF; font-size: 1.3rem; font-weight: 700; margin: 0; letter-spacing: -0.01em;">anand.com@gmail.com</h4>
-              </div>
+          <!-- Client Enquiry Form Card -->
+          <div class="direct-enquiry-card">
+            <div class="direct-enquiry-header">
+              <h4 class="direct-enquiry-title">Start a Trial Sprint Enquiry</h4>
+              <span class="direct-enquiry-badge">To: anand.com@gmail.com</span>
             </div>
 
-            <p style="color: var(--text-on-espresso-subtle); font-size: 0.92rem; line-height: 1.65; margin: 0;">
-              Skip the forms and send your trial proposal directly. Describe your venture concept, desired deliverables, and target timeline. Every message is reviewed personally by Anandovsky with a direct technical assessment within 12 hours.
-            </p>
-
-            <div style="background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-sm); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-              <div style="font-family: var(--font-mono); font-size: 0.9rem; color: #FFFFFF; user-select: all;">
-                anand.com@gmail.com
+            <form id="directEnquiryForm" class="inquiry-form" onsubmit="handleDirectEnquirySubmit(event)">
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label class="form-label" for="enquiryName">Name</label>
+                  <input class="form-input" type="text" id="enquiryName" name="name" required placeholder="Your full name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="enquiryEmail">Email</label>
+                  <input class="form-input" type="email" id="enquiryEmail" name="email" required placeholder="you@company.com" />
+                </div>
               </div>
-              <button type="button" id="copyEmailBtn" onclick="copyEmailAddress(this)" style="background: rgba(217, 119, 6, 0.2); border: 1px solid rgba(217, 119, 6, 0.4); color: var(--accent-gold-light); padding: 5px 12px; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">
+
+              <div class="form-group">
+                <label class="form-label" for="enquiryService">Service Needed</label>
+                <select class="form-select" id="enquiryService" name="service" required>
+                  <option value="Rapid MVP Trial Sprint">Rapid MVP Trial Sprint</option>
+                  <option value="Full-Stack &amp; Custom Platforms">Full-Stack &amp; Custom Platforms</option>
+                  <option value="Android Engineering &amp; Tools">Android Engineering &amp; Tools</option>
+                  <option value="Other / Custom">Other / Custom</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="enquiryDetails">Project Details</label>
+                <textarea class="form-textarea" id="enquiryDetails" name="details" required placeholder="Share your product concept, goals, or target timeline..."></textarea>
+              </div>
+
+              <button type="submit" class="form-submit-btn" style="width: 100%; margin-top: 2px;">
+                <span>Send Direct Proposal</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+
+            <div class="direct-enquiry-fallback">
+              <span>Direct email: <strong style="font-family: var(--font-mono); color: #1E1512;">anand.com@gmail.com</strong></span>
+              <button type="button" id="copyEmailBtn" class="direct-enquiry-copy-btn" onclick="copyEmailAddress(this)">
                 Copy Email
               </button>
-            </div>
-
-            <a href="mailto:anand.com@gmail.com?subject=Trial%20Proposal%20Inquiry&body=Hi%20Anandovsky%2C%0A%0AI%20would%20like%20to%20discuss%20a%20trial%20sprint%20%2F%20engineering%20engagement.%0A%0A-%20Engagement%20Track%20(Rapid%20MVP%20%2F%20Custom%20Web%20Platform%20%2F%20Android%20Tool%20%2F%20Audit)%3A%20%0A-%20Target%20Timeline%3A%20%0A-%20Project%20Objective%20%26%20Requirements%3A%20%0A%0ABest%20regards%2C%0A" class="form-submit-btn" style="text-decoration: none; justify-content: center; width: 100%; text-align: center; margin-top: 4px;">
-              <span>Send Direct Proposal</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </a>
-
-            <div style="font-size: 0.76rem; color: var(--text-on-espresso-subtle); text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
-              <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981;"></span>
-              <span>Direct engineer response &bull; Q4 / Q1 Trial Sprints Open</span>
             </div>
           </div>
         </div>
@@ -3732,6 +3874,11 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label" style="color: var(--text-primary);" for="serviceFormSubtitle">Plain-English Subtitle (Optional)</label>
+          <input class="form-input" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary);" type="text" id="serviceFormSubtitle" placeholder="e.g. (Live web or Android app to test a new startup idea)" />
+        </div>
+
+        <div class="form-group">
           <label class="form-label" style="color: var(--text-primary);" for="serviceFormTimeline">Typical Delivery Horizon</label>
           <input class="form-input" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary);" type="text" id="serviceFormTimeline" required placeholder="e.g. Typical Horizon: 14 to 21 Days" />
         </div>
@@ -3830,10 +3977,11 @@
       {
         id: 'srv-1',
         title: 'Rapid MVP Trial Sprint',
+        subtitle: '(Live web or Android app to test a new startup idea)',
         isPopular: false,
         popularBadge: '',
         iconSvg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
-        description: 'Transform an unverified hypothesis into a live, interactive web or mobile application with analytics, billing, and auth in under 3 weeks.',
+        description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins, payment checkout, and basic visitor tracking so you can test the market right away.',
         features: [
           'Zero to Vercel/Android deployment',
           'Payment & micro-checkout integration',
@@ -3844,10 +3992,11 @@
       {
         id: 'srv-2',
         title: 'Full-Stack & Custom Platforms',
+        subtitle: '(Custom websites, dashboards, and web software for your business)',
         isPopular: true,
         popularBadge: 'High Demand',
         iconSvg: '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>',
-        description: 'Bespoke web applications, high-performance dashboards, and responsive frontends engineered for instant speed, modular scaling, and clean code.',
+        description: 'Bespoke web applications and responsive dashboards built for fast loading, clean design, and smooth scaling as your business grows.',
         features: [
           'Next.js, TypeScript, Tailwind, Edge APIs',
           'Postgres / Supabase / Redis architecture',
@@ -3858,10 +4007,11 @@
       {
         id: 'srv-3',
         title: 'Android Engineering & Tools',
+        subtitle: '(Custom Android apps that work smoothly even offline)',
         isPopular: false,
         popularBadge: '',
         iconSvg: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>',
-        description: 'Native Android apps, developer utilities, and offline-first mobile tools with Kotlin, Jetpack Compose, and background system services.',
+        description: 'Native Android applications and utility tools built from scratch—designed to save data locally, run background tasks reliably, and publish cleanly to the Google Play Store.',
         features: [
           'Kotlin & Modern Jetpack Compose UI',
           'Local Room DB & background workers',
@@ -4077,7 +4227,7 @@
 
     // --- State Managers (LocalStorage Persistence with Safe Default Merging) ---
     const STORAGE_KEY_AUTH = 'anandovsky_admin_session';
-    const STORAGE_KEY_SERVICES = 'anandovsky_services_data';
+    const STORAGE_KEY_SERVICES = 'anandovsky_services_data_v2';
     const STORAGE_KEY_PROJECTS = 'anandovsky_projects_data_v7';
     const STORAGE_KEY_STORIES = 'anandovsky_stories_data';
 
@@ -4267,7 +4417,8 @@
           if (cloudData) {
             let updatedAny = false;
             if (Array.isArray(cloudData.services) && cloudData.services.length > 0) {
-              currentServices = safeMergeClientArrays(currentServices, cloudData.services);
+              const normalizedServices = normalizeServiceList(cloudData.services);
+              currentServices = safeMergeClientArrays(currentServices, normalizedServices);
               saveServices(currentServices);
               renderServices();
               updatedAny = true;
@@ -4337,8 +4488,8 @@
           // If server returned merged records, update local state to preserve complete history
           if (json && Array.isArray(json.data) && json.data.length > 0) {
             if (section === 'services') {
-              currentServices = json.data;
-              saveServices(json.data);
+              currentServices = normalizeServiceList(json.data);
+              saveServices(currentServices);
               renderServices();
             } else if (section === 'projects') {
               currentProjects = normalizeProjectList(json.data);
@@ -4389,23 +4540,58 @@
       fetchAllContentFromCloud(true);
     }, 20000);
 
+    function normalizeService(s) {
+      if (!s || typeof s !== 'object') return s;
+      const srv = { ...s };
+      const legacyUpgrades = {
+        'srv-1': {
+          subtitle: '(Live web or Android app to test a new startup idea)',
+          legacyMatch: 'Transform an unverified hypothesis',
+          description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins, payment checkout, and basic visitor tracking so you can test the market right away.'
+        },
+        'srv-2': {
+          subtitle: '(Custom websites, dashboards, and web software for your business)',
+          legacyMatch: 'Bespoke web applications, high-performance dashboards',
+          description: 'Bespoke web applications and responsive dashboards built for fast loading, clean design, and smooth scaling as your business grows.'
+        },
+        'srv-3': {
+          subtitle: '(Custom Android apps that work smoothly even offline)',
+          legacyMatch: 'Native Android apps, developer utilities',
+          description: 'Native Android applications and utility tools built from scratch—designed to save data locally, run background tasks reliably, and publish cleanly to the Google Play Store.'
+        }
+      };
+      const spec = legacyUpgrades[srv.id];
+      if (spec) {
+        if (!srv.subtitle) srv.subtitle = spec.subtitle;
+        if (srv.description && srv.description.includes(spec.legacyMatch)) {
+          srv.description = spec.description;
+        }
+      }
+      return srv;
+    }
+
+    function normalizeServiceList(list) {
+      if (!Array.isArray(list)) return list;
+      return list.map(normalizeService);
+    }
+
     function loadServices() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY_SERVICES);
-        if (!saved) return [...DEFAULT_SERVICES];
+        if (!saved) return normalizeServiceList([...DEFAULT_SERVICES]);
         const parsed = JSON.parse(saved);
         if (!Array.isArray(parsed) || parsed.length === 0) {
-          return [...DEFAULT_SERVICES];
+          return normalizeServiceList([...DEFAULT_SERVICES]);
         }
-        return parsed;
+        return normalizeServiceList(parsed);
       } catch (e) {
-        return [...DEFAULT_SERVICES];
+        return normalizeServiceList([...DEFAULT_SERVICES]);
       }
     }
 
     function saveServices(data) {
       try {
-        localStorage.setItem(STORAGE_KEY_SERVICES, JSON.stringify(data));
+        localStorage.setItem(STORAGE_KEY_SERVICES, JSON.stringify(normalizeServiceList(data)));
       } catch (e) {
         console.error('Error saving services:', e);
       }
@@ -4507,6 +4693,7 @@
         `).join('');
 
         const popularBadgeHtml = srv.isPopular && srv.popularBadge ? `<div class="popular-badge">${escapeHtml(srv.popularBadge)}</div>` : '';
+        const subtitleHtml = srv.subtitle ? `<span class="service-subtitle">${escapeHtml(srv.subtitle)}</span>` : '';
         const iconSvg = srv.iconSvg || '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>';
 
         const adminActionsHtml = (typeof isAdminLoggedIn === 'function' && isAdminLoggedIn()) ? `
@@ -4522,7 +4709,10 @@
           <div class="service-icon">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${iconSvg}</svg>
           </div>
-          <h3 class="service-title">${escapeHtml(srv.title)}</h3>
+          <div class="service-title-group">
+            <h3 class="service-title">${escapeHtml(srv.title)}</h3>
+            ${subtitleHtml}
+          </div>
           <p class="service-description">${escapeHtml(srv.description)}</p>
           <ul class="service-features">
             ${featuresHtml}
@@ -4818,6 +5008,9 @@
       
       const badgeElem = document.getElementById('serviceFormPopularBadge');
       if (badgeElem) badgeElem.value = '';
+
+      const subtitleElem = document.getElementById('serviceFormSubtitle');
+      if (subtitleElem) subtitleElem.value = '';
       
       const timeElem = document.getElementById('serviceFormTimeline');
       if (timeElem) timeElem.value = 'Typical Horizon: 14 to 21 Days';
@@ -4847,6 +5040,9 @@
       
       const badgeElem = document.getElementById('serviceFormPopularBadge');
       if (badgeElem) badgeElem.value = srv.popularBadge || '';
+
+      const subtitleElem = document.getElementById('serviceFormSubtitle');
+      if (subtitleElem) subtitleElem.value = srv.subtitle || '';
       
       const timeElem = document.getElementById('serviceFormTimeline');
       if (timeElem) timeElem.value = srv.timeline || '';
@@ -4865,6 +5061,8 @@
       if (!isAdminLoggedIn()) { showToast('Only Studio Admin can save services.'); return; }
       const id = document.getElementById('serviceCmsId').value;
       const title = document.getElementById('serviceFormTitle').value.trim();
+      const subtitleElem = document.getElementById('serviceFormSubtitle');
+      const subtitle = subtitleElem ? subtitleElem.value.trim() : '';
       const popularBadge = document.getElementById('serviceFormPopularBadge').value.trim();
       const timeline = document.getElementById('serviceFormTimeline').value.trim();
       const description = document.getElementById('serviceFormDesc').value.trim();
@@ -4879,6 +5077,7 @@
           currentServices[idx] = {
             ...currentServices[idx],
             title,
+            subtitle,
             popularBadge,
             isPopular,
             timeline,
@@ -4892,6 +5091,7 @@
         currentServices.push({
           id: newId,
           title,
+          subtitle,
           popularBadge,
           isPopular,
           iconSvg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
@@ -5262,6 +5462,56 @@
       pills.forEach(p => p.classList.remove('active'));
       btnElement.classList.add('active');
       renderProjects(category);
+    }
+
+    // --- Direct Founder Enquiry Form (Mailto Launch) ---
+    function handleDirectEnquirySubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('enquiryName');
+      const emailInput = document.getElementById('enquiryEmail');
+      const serviceInput = document.getElementById('enquiryService');
+      const detailsInput = document.getElementById('enquiryDetails');
+
+      const name = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      const service = serviceInput ? serviceInput.value.trim() : 'Other / Custom';
+      const details = detailsInput ? detailsInput.value.trim() : '';
+
+      if (!name || !email || !details) {
+        if (typeof showToast === 'function') {
+          showToast('Please complete your name, email, and project details.');
+        }
+        return;
+      }
+
+      const subject = `Direct Proposal Enquiry: ${service} — ${name}`;
+      const bodyLines = [
+        'Hi Anandovsky,',
+        '',
+        'I would like to submit a project enquiry:',
+        '',
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Service Needed: ${service}`,
+        '',
+        'Project Details:',
+        details,
+        '',
+        'Best regards,',
+        name
+      ];
+      const mailtoUrl = `mailto:anand.com@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+
+      const mailLink = document.createElement('a');
+      mailLink.href = mailtoUrl;
+      mailLink.style.display = 'none';
+      document.body.appendChild(mailLink);
+      mailLink.click();
+      document.body.removeChild(mailLink);
+
+      if (typeof showToast === 'function') {
+        showToast('Opening email client for anand.com@gmail.com...');
+      }
     }
 
     // --- Copy Email Helper ---

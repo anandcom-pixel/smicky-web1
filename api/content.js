@@ -6,10 +6,11 @@ const DEFAULT_SERVICES = [
       {
         id: 'srv-1',
         title: 'Rapid MVP Trial Sprint',
+        subtitle: '(Live web or Android app to test a new startup idea)',
         isPopular: false,
         popularBadge: '',
         iconSvg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
-        description: 'Transform an unverified hypothesis into a live, interactive web or mobile application with analytics, billing, and auth in under 3 weeks.',
+        description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins, payment checkout, and basic visitor tracking so you can test the market right away.',
         features: [
           'Zero to Vercel/Android deployment',
           'Payment & micro-checkout integration',
@@ -20,10 +21,11 @@ const DEFAULT_SERVICES = [
       {
         id: 'srv-2',
         title: 'Full-Stack & Custom Platforms',
+        subtitle: '(Custom websites, dashboards, and web software for your business)',
         isPopular: true,
         popularBadge: 'High Demand',
         iconSvg: '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>',
-        description: 'Bespoke web applications, high-performance dashboards, and responsive frontends engineered for instant speed, modular scaling, and clean code.',
+        description: 'Bespoke web applications and responsive dashboards built for fast loading, clean design, and smooth scaling as your business grows.',
         features: [
           'Next.js, TypeScript, Tailwind, Edge APIs',
           'Postgres / Supabase / Redis architecture',
@@ -34,10 +36,11 @@ const DEFAULT_SERVICES = [
       {
         id: 'srv-3',
         title: 'Android Engineering & Tools',
+        subtitle: '(Custom Android apps that work smoothly even offline)',
         isPopular: false,
         popularBadge: '',
         iconSvg: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>',
-        description: 'Native Android apps, developer utilities, and offline-first mobile tools with Kotlin, Jetpack Compose, and background system services.',
+        description: 'Native Android applications and utility tools built from scratch—designed to save data locally, run background tasks reliably, and publish cleanly to the Google Play Store.',
         features: [
           'Kotlin & Modern Jetpack Compose UI',
           'Local Room DB & background workers',
@@ -377,6 +380,39 @@ async function readBody(req) {
 
 // Safe Merge Utility: merges incoming records into existing list by ID without wiping historical data
 
+function normalizeServices(list) {
+  if (!Array.isArray(list)) return list;
+  const legacyUpgrades = {
+    'srv-1': {
+      subtitle: '(Live web or Android app to test a new startup idea)',
+      legacyMatch: 'Transform an unverified hypothesis',
+      description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins, payment checkout, and basic visitor tracking so you can test the market right away.'
+    },
+    'srv-2': {
+      subtitle: '(Custom websites, dashboards, and web software for your business)',
+      legacyMatch: 'Bespoke web applications, high-performance dashboards',
+      description: 'Bespoke web applications and responsive dashboards built for fast loading, clean design, and smooth scaling as your business grows.'
+    },
+    'srv-3': {
+      subtitle: '(Custom Android apps that work smoothly even offline)',
+      legacyMatch: 'Native Android apps, developer utilities',
+      description: 'Native Android applications and utility tools built from scratch—designed to save data locally, run background tasks reliably, and publish cleanly to the Google Play Store.'
+    }
+  };
+  return list.map(item => {
+    if (!item || typeof item !== 'object') return item;
+    const srv = { ...item };
+    const spec = legacyUpgrades[srv.id];
+    if (spec) {
+      if (!srv.subtitle) srv.subtitle = spec.subtitle;
+      if (srv.description && srv.description.includes(spec.legacyMatch)) {
+        srv.description = spec.description;
+      }
+    }
+    return srv;
+  });
+}
+
 function normalizeProjects(list) {
   if (!Array.isArray(list)) return list;
   return list.map(item => {
@@ -494,8 +530,11 @@ export default async function handler(req, res) {
             if (parsed) {
               if (sectionParam === 'projects') {
                 parsed = normalizeProjects(parsed);
-              } else if (parsed && parsed.projects) {
-                parsed.projects = normalizeProjects(parsed.projects);
+              } else if (sectionParam === 'services') {
+                parsed = normalizeServices(parsed);
+              } else {
+                if (parsed && parsed.projects) parsed.projects = normalizeProjects(parsed.projects);
+                if (parsed && parsed.services) parsed.services = normalizeServices(parsed.services);
               }
               res.setHeader('Content-Type', 'application/json');
               res.statusCode = 200;
@@ -549,9 +588,18 @@ export default async function handler(req, res) {
     if (store && store.projects) {
       store.projects = normalizeProjects(store.projects);
     }
+    if (store && store.services) {
+      store.services = normalizeServices(store.services);
+    }
     let responseData = store;
     if (sectionParam && store[sectionParam]) {
-      responseData = (sectionParam === 'projects') ? normalizeProjects(store[sectionParam]) : store[sectionParam];
+      if (sectionParam === 'projects') {
+        responseData = normalizeProjects(store[sectionParam]);
+      } else if (sectionParam === 'services') {
+        responseData = normalizeServices(store[sectionParam]);
+      } else {
+        responseData = store[sectionParam];
+      }
     }
 
     res.setHeader('Content-Type', 'application/json');
@@ -604,6 +652,8 @@ export default async function handler(req, res) {
         let merged = safeMergeRecords(existingRecords, data, meta);
         if (section === 'projects') {
           merged = normalizeProjects(merged);
+        } else if (section === 'services') {
+          merged = normalizeServices(merged);
         }
         globalThis._allContentStore[section] = merged;
 
