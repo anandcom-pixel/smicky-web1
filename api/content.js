@@ -10,10 +10,10 @@ const DEFAULT_SERVICES = [
         isPopular: false,
         popularBadge: '',
         iconSvg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
-        description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins, payment checkout, and basic visitor tracking so you can test the market right away.',
+        description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins and basic visitor tracking so you can test the market right away.',
         features: [
           'Zero to Vercel/Android deployment',
-          'Payment & micro-checkout integration',
+          'User authentication & login setup',
           'Quantitative user action telemetry'
         ],
         timeline: 'Typical Horizon: 14 to 21 Days'
@@ -385,17 +385,19 @@ function normalizeServices(list) {
   const legacyUpgrades = {
     'srv-1': {
       subtitle: '(Live web or Android app to test a new startup idea)',
-      legacyMatch: 'Transform an unverified hypothesis',
-      description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins, payment checkout, and basic visitor tracking so you can test the market right away.'
+      legacyMatches: ['unverified hypothesis', 'checkout'],
+      description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins and basic visitor tracking so you can test the market right away.',
+      legacyFeatureMatch: 'micro-checkout',
+      newFeature: 'User authentication & login setup'
     },
     'srv-2': {
       subtitle: '(Custom websites, dashboards, and web software for your business)',
-      legacyMatch: 'Bespoke web applications, high-performance dashboards',
+      legacyMatches: ['Bespoke web applications, high-performance dashboards'],
       description: 'Bespoke web applications and responsive dashboards built for fast loading, clean design, and smooth scaling as your business grows.'
     },
     'srv-3': {
       subtitle: '(Custom Android apps that work smoothly even offline)',
-      legacyMatch: 'Native Android apps, developer utilities',
+      legacyMatches: ['Native Android apps, developer utilities'],
       description: 'Native Android applications and utility tools built from scratch—designed to save data locally, run background tasks reliably, and publish cleanly to the Google Play Store.'
     }
   };
@@ -405,8 +407,11 @@ function normalizeServices(list) {
     const spec = legacyUpgrades[srv.id];
     if (spec) {
       if (!srv.subtitle) srv.subtitle = spec.subtitle;
-      if (srv.description && srv.description.includes(spec.legacyMatch)) {
+      if (srv.description && spec.legacyMatches.some(m => srv.description.toLowerCase().includes(m.toLowerCase()))) {
         srv.description = spec.description;
+      }
+      if (spec.legacyFeatureMatch && Array.isArray(srv.features)) {
+        srv.features = srv.features.map(f => (typeof f === 'string' && f.toLowerCase().includes(spec.legacyFeatureMatch) ? spec.newFeature : f));
       }
     }
     return srv;

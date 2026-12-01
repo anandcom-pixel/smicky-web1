@@ -781,34 +781,34 @@
       font-weight: 600;
     }
 
-    /* Client Inquiry Form Layout - Warm Sand-Tan Framing Card */
+    /* Client Inquiry Form Layout - Warm Saddle Brown Framing Card */
     .inquiry-split-layout {
-      background: linear-gradient(145deg, #D6B898 0%, #C8A882 100%);
-      border: 1px solid rgba(120, 72, 34, 0.28);
+      background: #895129;
+      border: 1px solid rgba(253, 251, 214, 0.25);
       border-radius: var(--radius-lg);
       padding: 48px;
-      box-shadow: 0 18px 44px rgba(44, 30, 26, 0.12), 0 0 28px rgba(217, 119, 6, 0.12);
+      box-shadow: 0 20px 50px rgba(30, 21, 18, 0.22), 0 0 28px rgba(137, 81, 41, 0.2);
       display: grid;
       grid-template-columns: 1fr 1.25fr;
       gap: 44px;
       align-items: center;
-      color: #1E1512;
+      color: #FFFFFF;
     }
 
     .inquiry-info .section-tag {
-      color: #78350F;
+      color: #FDFBD6;
     }
 
     .inquiry-info h3 {
       font-size: 1.95rem;
       font-weight: 800;
-      color: #1E1512;
+      color: #FFFFFF;
       margin-bottom: 14px;
       letter-spacing: -0.01em;
     }
 
     .inquiry-info p {
-      color: #2C1E1A;
+      color: #FDFBD6;
       font-size: 0.95rem;
       line-height: 1.65;
       margin-bottom: 28px;
@@ -825,7 +825,7 @@
       align-items: center;
       gap: 12px;
       font-size: 0.88rem;
-      color: #1E1512;
+      color: #FFFFFF;
       font-weight: 500;
     }
 
@@ -833,9 +833,9 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(120, 53, 15, 0.14);
-      border: 1px solid rgba(120, 53, 15, 0.24);
-      color: #78350F;
+      background: rgba(253, 251, 214, 0.16);
+      border: 1px solid rgba(253, 251, 214, 0.35);
+      color: #FDFBD6;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3890,7 +3890,7 @@
 
         <div class="form-group">
           <label class="form-label" style="color: var(--text-primary);" for="serviceFormFeatures">Core Features / Deliverables (One per line)</label>
-          <textarea class="form-textarea" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary); min-height: 85px;" id="serviceFormFeatures" required placeholder="Zero to Vercel/Android deployment&#10;Payment &amp; micro-checkout integration&#10;Quantitative user action telemetry"></textarea>
+          <textarea class="form-textarea" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary); min-height: 85px;" id="serviceFormFeatures" required placeholder="Zero to Vercel/Android deployment&#10;User authentication &amp; login setup&#10;Quantitative user action telemetry"></textarea>
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px;">
@@ -3981,10 +3981,10 @@
         isPopular: false,
         popularBadge: '',
         iconSvg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
-        description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins, payment checkout, and basic visitor tracking so you can test the market right away.',
+        description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins and basic visitor tracking so you can test the market right away.',
         features: [
           'Zero to Vercel/Android deployment',
-          'Payment & micro-checkout integration',
+          'User authentication & login setup',
           'Quantitative user action telemetry'
         ],
         timeline: 'Typical Horizon: 14 to 21 Days'
@@ -4227,7 +4227,7 @@
 
     // --- State Managers (LocalStorage Persistence with Safe Default Merging) ---
     const STORAGE_KEY_AUTH = 'anandovsky_admin_session';
-    const STORAGE_KEY_SERVICES = 'anandovsky_services_data_v2';
+    const STORAGE_KEY_SERVICES = 'anandovsky_services_data_v3';
     const STORAGE_KEY_PROJECTS = 'anandovsky_projects_data_v7';
     const STORAGE_KEY_STORIES = 'anandovsky_stories_data';
 
@@ -4546,25 +4546,30 @@
       const legacyUpgrades = {
         'srv-1': {
           subtitle: '(Live web or Android app to test a new startup idea)',
-          legacyMatch: 'Transform an unverified hypothesis',
-          description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins, payment checkout, and basic visitor tracking so you can test the market right away.'
+          legacyMatches: ['unverified hypothesis', 'checkout'],
+          description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins and basic visitor tracking so you can test the market right away.',
+          legacyFeatureMatch: 'micro-checkout',
+          newFeature: 'User authentication & login setup'
         },
         'srv-2': {
           subtitle: '(Custom websites, dashboards, and web software for your business)',
-          legacyMatch: 'Bespoke web applications, high-performance dashboards',
+          legacyMatches: ['Bespoke web applications, high-performance dashboards'],
           description: 'Bespoke web applications and responsive dashboards built for fast loading, clean design, and smooth scaling as your business grows.'
         },
         'srv-3': {
           subtitle: '(Custom Android apps that work smoothly even offline)',
-          legacyMatch: 'Native Android apps, developer utilities',
+          legacyMatches: ['Native Android apps, developer utilities'],
           description: 'Native Android applications and utility tools built from scratch—designed to save data locally, run background tasks reliably, and publish cleanly to the Google Play Store.'
         }
       };
       const spec = legacyUpgrades[srv.id];
       if (spec) {
         if (!srv.subtitle) srv.subtitle = spec.subtitle;
-        if (srv.description && srv.description.includes(spec.legacyMatch)) {
+        if (srv.description && spec.legacyMatches.some(m => srv.description.toLowerCase().includes(m.toLowerCase()))) {
           srv.description = spec.description;
+        }
+        if (spec.legacyFeatureMatch && Array.isArray(srv.features)) {
+          srv.features = srv.features.map(f => (typeof f === 'string' && f.toLowerCase().includes(spec.legacyFeatureMatch) ? spec.newFeature : f));
         }
       }
       return srv;
@@ -5019,7 +5024,7 @@
       if (descElem) descElem.value = '';
       
       const featElem = document.getElementById('serviceFormFeatures');
-      if (featElem) featElem.value = 'Zero to Vercel/Android deployment\nPayment & micro-checkout integration\nQuantitative user action telemetry';
+      if (featElem) featElem.value = 'Zero to Vercel/Android deployment\nUser authentication & login setup\nQuantitative user action telemetry';
 
       openModal('serviceCmsModal');
     }
