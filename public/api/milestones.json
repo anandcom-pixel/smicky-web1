@@ -43,8 +43,8 @@
     "progress": 95,
     "nextDeliverable": "German grammatical case training loop & phonetic audio buffer review. Target: Nov 16, 2026.",
     "actionType": "link",
-    "actionLabel": "Launch Staging Preview (staging.gutenapp.vercel.app)",
-    "actionTarget": "https://vercel.com",
+    "actionLabel": "Launch Staging Preview (guten-app.vercel.app)",
+    "actionTarget": "https://guten-app.vercel.app/",
     "actionParam": 0
   },
   {
@@ -59,8 +59,8 @@
     "progress": 80,
     "nextDeliverable": "French irregular verb speech synthesis & audio conjugation drills. Target: Nov 22, 2026.",
     "actionType": "link",
-    "actionLabel": "Launch French Learning Preview",
-    "actionTarget": "https://vercel.com",
+    "actionLabel": "Launch French Learning Preview (parlez-app-three.vercel.app)",
+    "actionTarget": "https://parlez-app-three.vercel.app/",
     "actionParam": 0
   },
   {
@@ -91,8 +91,8 @@
     "progress": 100,
     "nextDeliverable": "Daily time slot allocation telemetry & multi-venture burn charts. Target: Nov 30, 2026.",
     "actionType": "tracker",
-    "actionLabel": "Open Daily Operating Rhythm",
-    "actionTarget": "#section-dashboard",
+    "actionLabel": "Open Daily Operating Rhythm (multi-venture.vercel.app)",
+    "actionTarget": "https://multi-venture.vercel.app/",
     "actionParam": 0
   }
 ]

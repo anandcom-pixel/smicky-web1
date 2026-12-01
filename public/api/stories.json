@@ -4,29 +4,39 @@
     "category": "Trial Playbook",
     "categoryKey": "blueprint",
     "readTime": "6 min read",
-    "title": "The Solo Trial-Firm Engine: How I Ship Fast Without Burning Out",
-    "snippet": "A complete blueprint of how a solo engineering trial-firm tests viable business models before writing massive lines of non-scalable architecture.",
+    "title": "The Solo Trial-Firm Engine: Rapid Validation Architecture",
+    "snippet": "How to pressure-test web & mobile applications in under three weeks without external equity, unnecessary staff, or over-engineered infrastructure.",
     "author": "Created by Anandovsky",
-    "content": "<p>A complete blueprint of how a solo engineering trial-firm tests viable business models before writing massive lines of non-scalable architecture.</p><h4>Phase 1: Zero-Capital Hypotheses</h4><p>Never write backend services for an audience that doesn't exist yet.</p><blockquote>\"Velocity of validation is the only real moat in solo venture engineering.\"</blockquote>"
+    "content": "\n          <p>Most software ventures fail not because the code was broken, but because the founder spent six months building something nobody was willing to pull out a credit card for.</p>\n          <p>A \"Trial Firm\" operates on inverted engineering principles: we do not build features to satisfy an arbitrary backlog. We engineer high-precision instrumented prototypes designed to extract market signals within fourteen days.</p>\n          <h4>The 3-Phase Verification Lifecycle</h4>\n          <p><strong>1. The Surface Probe:</strong> High-fidelity frontend, interactive UI, realistic sample workflows, and a direct value proposition.</p>\n          <p><strong>2. Telemetry Over Opinions:</strong> Zero vanity metrics. We measure time-to-first-interaction, checkout intent, and return frequency.</p>\n          <p><strong>3. The Hard Fork:</strong> If the signal is absent, kill the trial with zero emotional sunk-cost. If the signal is intense, scale the codebase into production.</p>\n          <blockquote>\"Speed of validation is the only competitive moat that cannot be bought by incumbents.\"</blockquote>\n        "
   },
   {
-    "id": "android-play-store",
-    "category": "Android Architecture",
-    "categoryKey": "dispatch",
-    "readTime": "8 min read",
-    "title": "Upgrading FreeIt to Android 16 (API 36): Production Lessons Learned",
-    "snippet": "A deep dive into navigating Google Play's 2026 target SDK requirements, handling edge-to-edge system insets, and optimizing WebView render trees.",
-    "author": "Created by Anandovsky",
-    "content": "<p>Targeting Android 16 (API level 36) requires adhering to modern permission models and edge-to-edge window insets.</p><h4>Key Engineering Shifts</h4><p>1. Target API Level 36 compatibility flags.</p><p>2. Hardware-accelerated canvas layers.</p>"
-  },
-  {
-    "id": "self-paced-testing",
-    "category": "Testing Culture",
-    "categoryKey": "blueprint",
+    "id": "monetize-skills",
+    "category": "Philosophy & Mindset",
+    "categoryKey": "philosophy",
     "readTime": "5 min read",
-    "title": "\ud83c\udf31 Pressure-Free Testing: Empowering Student QA Leads with Zero Deadlines",
-    "snippet": "Why flexible, self-paced testing produces higher quality bug reports than artificial deadlines. A model for asynchronous student collaboration.",
+    "title": "Monetizing Deep Technical Fluency Without Consulting Debt",
+    "snippet": "Trading hours for dollars in client work is an unscalable trap. Here is how to package custom development into repeatable, high-leverage software products.",
     "author": "Created by Anandovsky",
-    "content": "<p>Testing should never conflict with university exams or coursework. Our collaborators (Johnny hotbody (nick), Gayathri) contribute purely at their own pace.</p><blockquote>\"No monthly or yearly targets. True quality emerges when contributors test with genuine curiosity.\"</blockquote>"
+    "content": "\n          <p>Hourly contracting gives you cash flow, but robs you of compounding equity. The trial-firm approach bridges this dilemma by productizing software expertise into modular platforms.</p>\n          <h4>Rules of Sovereign Engineering</h4>\n          <p>Never sign agreements where you surrender reusable architectural components. Every module you write should accelerate the launch of your next five applications.</p>\n          <p>Focus on micro-verticals: language tooling, developer telemetry, offline utilities, and specialized commerce pipelines.</p>\n        "
+  },
+  {
+    "id": "stack-philosophy",
+    "category": "Architecture Stacks",
+    "categoryKey": "tech",
+    "readTime": "8 min read",
+    "title": "Zero-Bloat Engineering: Next.js Edge, Android Native & Serverless",
+    "snippet": "A pragmatic technical breakdown of why minimal dependencies and edge deployments outperform complex microservices for solo engineers.",
+    "author": "Created by Anandovsky",
+    "content": "\n          <p>Kubernetes clusters and multi-region distributed databases are engineering vanity for 99% of early ventures. You do not need distributed consensus to validate product-market fit.</p>\n          <h4>The Pragmatic Solo Stack</h4>\n          <ul>\n            <li><strong>Frontend / Edge:</strong> Next.js on Vercel with Edge middleware for sub-50ms response times globally.</li>\n            <li><strong>Mobile Core:</strong> Native Kotlin with Jetpack Compose & local Room persistence for zero-latency user flows.</li>\n            <li><strong>State & Auth:</strong> Supabase / Postgres with row-level security or stateless serverless JWT verification.</li>\n          </ul>\n          <p>Keep your stack lean, inspectable, and instantly deployable.</p>\n        "
+  },
+  {
+    "id": "solo-leverage",
+    "category": "Philosophy & Mindset",
+    "categoryKey": "philosophy",
+    "readTime": "4 min read",
+    "title": "Solo Leverage in the Era of Autonomous Developer AI",
+    "snippet": "How a single determined engineer with systematic toolchains can out-execute a committee of twenty engineers paralyzed by sprint retrospectives.",
+    "author": "Created by Anandovsky",
+    "content": "\n          <p>Ten years ago, launching a cross-platform software company required a frontend engineer, a backend engineer, a mobile developer, an infrastructure specialist, and an operations lead.</p>\n          <p>Today, a solo engineer operating with modern agentic tools and unified deployment engines can maintain that entire surface area alone.</p>\n          <blockquote>\"The bottleneck is no longer how fast you type code; it is the clarity of your business hypothesis and the discipline of your architectural choices.\"</blockquote>\n          <p>Maintain minimal external dependencies, write readable modular code, and focus on delivering direct value to the end user.</p>\n        "
   }
 ]

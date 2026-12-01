@@ -2,109 +2,180 @@
   {
     "id": "freeit",
     "category": "android",
-    "badge": "\u25cf Google Play Store Production",
+    "badge": "● Google Play Store Production",
     "badgeType": "success",
-    "platform": "Android 16 (API 36) Native WebView",
-    "attribution": "Created by Anandovsky",
-    "title": "FreeIt \u2014 Resale and Declutter App",
+    "platform": "Android 16 (API 36) &bull; Version Code 5",
+    "title": "FreeIt — Resale and Declutter App",
+    "attribution": "Created by Anandovsky | Tester: Johnny hotbody (nick) & Gayathri",
     "desc": "A native Android WebView item resale application published to the Google Play Store, upgraded to target Android 16 (API level 36) with Version Code 5 deployed to production.",
     "tech": [
-      "Android SDK",
-      "Java/Kotlin",
-      "WebView",
-      "Play Console",
-      "API 36"
+      "Android SDK 36",
+      "WebView Core",
+      "Google Play Store",
+      "Version Code 5"
     ],
-    "demoUrl": "https://play.google.com/store/apps",
-    "caseUrl": "#contact"
+    "demoUrl": "https://play.google.com/store/apps/details?id=com.freeit.useditems",
+    "caseUrl": "#section-dashboard"
   },
   {
     "id": "pocket-catalog",
     "category": "android",
-    "badge": "\u25cf Beta APK Download",
+    "badge": "● Test Build Evaluated",
     "badgeType": "beta",
-    "platform": "PWA + Android APK",
-    "attribution": "Created by Anandovsky",
-    "title": "Pocket Catalog \u2014 Asset Inventory",
+    "platform": "Android APK (18.7 MB) + PWA",
+    "title": "Pocket Catalog — Asset Inventory",
+    "attribution": "Created by Anandovsky | Tester: Johnny hotbody (nick) & Client Partner",
     "desc": "An Android cataloging mobile application test build downloaded and evaluated for managing structured item/asset collections.",
     "tech": [
-      "Android PWA",
-      "SQLite",
-      "Camera API",
-      "Offline Sync"
+      "Android APK (18.7 MB)",
+      "Offline SQLite",
+      "Barcode Scanner",
+      "PWA Core"
     ],
     "demoUrl": "/downloads/pocket-catalog.apk",
-    "caseUrl": "#contact"
+    "caseUrl": "#section-dashboard"
   },
   {
     "id": "guten-app",
     "category": "language",
-    "badge": "\u25cf Deployed on Vercel",
+    "badge": "● Deployed on Vercel",
     "badgeType": "success",
     "platform": "Web & PWA",
-    "attribution": "Created by Anandovsky",
     "title": "Guten App",
+    "attribution": "Created by Anandovsky | Tester: Gayathri",
     "desc": "It is a German language learning web application.",
     "tech": [
-      "Next.js",
-      "TypeScript",
-      "TailwindCSS",
+      "Next.js Edge",
+      "Web Audio API",
+      "German Grammar Core",
       "Vercel"
     ],
-    "demoUrl": "https://vercel.com",
+    "demoUrl": "https://guten-app.vercel.app/",
     "caseUrl": "#contact"
   },
   {
     "id": "parlez-app",
     "category": "language",
-    "badge": "\u25cf Active Testing",
-    "badgeType": "beta",
+    "badge": "● Deployed on Vercel",
+    "badgeType": "success",
     "platform": "Web Platform",
-    "attribution": "Created by Anandovsky & Tester Johnny hotbody (nick)",
     "title": "Parlez App",
+    "attribution": "Created by Anandovsky | Tester: Johnny hotbody (nick)",
     "desc": "A French learning web application.",
     "tech": [
       "Next.js",
-      "Web Speech API",
-      "TypeScript",
-      "Vercel"
+      "Speech Synthesis",
+      "French Conjugation Engine",
+      "Vercel Edge"
+    ],
+    "demoUrl": "https://parlez-app-three.vercel.app/",
+    "caseUrl": "#contact"
+  },
+  {
+    "id": "any-syllabus",
+    "category": "web",
+    "badge": "● Live Web Utility",
+    "badgeType": "success",
+    "platform": "Curriculum Q&A Engine",
+    "title": "Any Syllabus Assessment Generator",
+    "attribution": "Created by Anandovsky",
+    "desc": "A comprehensive Q&A generator web utility capable of turning any syllabus or instructional curriculum into structured assessment tests with automated grading rubrics.",
+    "tech": [
+      "React",
+      "Prompt Chains",
+      "Schema Validation",
+      "Vercel Serverless"
+    ],
+    "hasGenerateQa": true,
+    "demoUrl": "#assessment-generator",
+    "caseUrl": "#contact"
+  },
+  {
+    "id": "daily-tracker",
+    "category": "web",
+    "badge": "● Active Workflow",
+    "badgeType": "success",
+    "platform": "Productivity System",
+    "title": "Multi-Venture Daily Tracker",
+    "attribution": "Created by Anandovsky",
+    "desc": "A schedule-tracking and operating rhythm application structured around \"Day's activity\" time slots.",
+    "tech": [
+      "Local-First DB",
+      "Time-Block Matrix",
+      "IndexedDB",
+      "TailwindCSS"
+    ],
+    "demoUrl": "https://multi-venture.vercel.app/",
+    "caseUrl": "#contact"
+  },
+  {
+    "id": "omniledger",
+    "category": "web",
+    "badge": "● Live Platform",
+    "badgeType": "success",
+    "platform": "Cloud Infrastructure",
+    "title": "OmniLedger Micro-Billing",
+    "attribution": "Created by Anandovsky",
+    "desc": "Lightweight subscription & pay-per-trial checkout module designed for solo developers to validate willingness-to-pay within 5 minutes of launch.",
+    "tech": [
+      "Stripe API",
+      "Node.js",
+      "PostgreSQL",
+      "Webhooks"
     ],
     "demoUrl": "https://vercel.com",
     "caseUrl": "#contact"
   },
   {
-    "id": "any-syllabus",
-    "category": "utility",
-    "badge": "\u25cf Live Web Utility",
-    "badgeType": "success",
-    "platform": "Cloud Utility",
+    "id": "droidsprint",
+    "category": "android",
+    "badge": "● Active Beta",
+    "badgeType": "beta",
+    "platform": "Android Native",
+    "title": "DroidSprint Telemetry",
     "attribution": "Created by Anandovsky",
-    "title": "Any Syllabus Assessment Generator",
-    "desc": "A comprehensive Q&A generator web utility capable of turning any syllabus or instructional curriculum into structured assessment tests with automated grading rubrics.",
+    "desc": "Lightweight developer utility for real-time memory pressure monitoring, frame-drop debugging, and battery temperature profiling on Android devices.",
     "tech": [
-      "React",
-      "TypeScript",
-      "Q&A Engine",
-      "PDF Export"
+      "Kotlin",
+      "Jetpack Compose",
+      "NDK / C++",
+      "Room DB"
     ],
-    "demoUrl": "https://vercel.com",
-    "caseUrl": "#contact",
-    "hasGenerateQa": true
+    "demoUrl": "#contact",
+    "caseUrl": "#contact"
   },
   {
-    "id": "daily-tracker",
-    "category": "utility",
-    "badge": "\u25cf Production Active",
+    "id": "taskmesh",
+    "category": "android",
+    "badge": "● Open Utility",
     "badgeType": "success",
-    "platform": "Productivity System",
+    "platform": "Android SDK 34",
+    "title": "TaskMesh Offline P2P",
     "attribution": "Created by Anandovsky",
-    "title": "Multi-Venture Daily Tracker",
-    "desc": "A schedule-tracking and operating rhythm application structured around \"Day's activity\" time slots.",
+    "desc": "Zero-cloud task synchronization utility using local Wi-Fi Direct and Bluetooth mesh protocols for high-security fieldwork and developer logs.",
     "tech": [
-      "JavaScript",
-      "Local Storage",
-      "Chart.js",
-      "PWA"
+      "Kotlin Coroutines",
+      "Wi-Fi Direct",
+      "CRDTs",
+      "Crypto"
+    ],
+    "demoUrl": "#contact",
+    "caseUrl": "#contact"
+  },
+  {
+    "id": "promptforge",
+    "category": "web",
+    "badge": "● Experimental",
+    "badgeType": "beta",
+    "platform": "Developer Studio",
+    "title": "PromptForge Deterministic Lab",
+    "attribution": "Created by Anandovsky",
+    "desc": "Regression testing and schema evaluation workbench for structured AI outputs, testing system prompt resilience across edge micro-services.",
+    "tech": [
+      "React",
+      "Zod Schemas",
+      "Vercel Serverless",
+      "Monaco"
     ],
     "demoUrl": "https://vercel.com",
     "caseUrl": "#contact"

@@ -2,43 +2,46 @@
   {
     "id": "srv-1",
     "title": "Rapid MVP Trial Sprint",
+    "subtitle": "(Live web or Android app to test a new startup idea)",
     "isPopular": false,
     "popularBadge": "",
     "iconSvg": "<polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"></polygon>",
-    "timeline": "2-Week Turnaround",
-    "description": "Transform an untested hypothesis or business premise into a functional, deployable cloud prototype before sinking significant capital.",
+    "description": "Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins and basic visitor tracking so you can test the market right away.",
     "features": [
-      "Core feature-set definition & scope lockdown",
-      "Production cloud deployment (Vercel / Supabase)",
-      "Collaborator review portal & live telemetry"
-    ]
+      "Zero to Vercel/Android deployment",
+      "User authentication & login setup",
+      "Quantitative user action telemetry"
+    ],
+    "timeline": "Typical Horizon: 14 to 21 Days"
   },
   {
     "id": "srv-2",
-    "title": "Solo Engineering Full-Stack Build",
+    "title": "Full-Stack & Custom Platforms",
+    "subtitle": "(Custom websites, dashboards, and web software for your business)",
     "isPopular": true,
-    "popularBadge": "Most Requested",
-    "iconSvg": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"></line><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"></path>",
-    "timeline": "3 to 4 Weeks",
-    "description": "End-to-end solo engineering of production web utilities, mobile PWAs, or native Android WebView wrappers with dedicated QA pipelines.",
+    "popularBadge": "High Demand",
+    "iconSvg": "<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"></rect><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"></line><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"></line>",
+    "description": "Bespoke web applications and responsive dashboards built for fast loading, clean design, and smooth scaling as your business grows.",
     "features": [
-      "Modern Next.js / TypeScript architecture",
-      "Native Android WebView bundling (API 36 Ready)",
-      "Zero-overhead architecture & automated CI/CD"
-    ]
+      "Next.js, TypeScript, Tailwind, Edge APIs",
+      "Postgres / Supabase / Redis architecture",
+      "Sub-50ms TTFB & 99+ Lighthouse scores"
+    ],
+    "timeline": "Typical Horizon: Sprint-Based / Retainer"
   },
   {
     "id": "srv-3",
-    "title": "Architecture & Production Audit",
+    "title": "Android Engineering & Tools",
+    "subtitle": "(Custom Android apps that work smoothly even offline)",
     "isPopular": false,
     "popularBadge": "",
-    "iconSvg": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" ry=\"2\"></rect><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"></rect><line x1=\"9\" y1=\"1\" x2=\"9\" y2=\"4\"></line><line x1=\"15\" y1=\"1\" x2=\"15\" y2=\"4\"></line><line x1=\"9\" y1=\"20\" x2=\"9\" y2=\"23\"></line><line x1=\"15\" y1=\"20\" x2=\"15\" y2=\"23\"></line><line x1=\"20\" y1=\"9\" x2=\"23\" y2=\"9\"></line><line x1=\"20\" y1=\"14\" x2=\"23\" y2=\"14\"></line><line x1=\"1\" y1=\"9\" x2=\"4\" y2=\"9\"></line><line x1=\"1\" y1=\"14\" x2=\"4\" y2=\"14\"></line>",
-    "timeline": "5-Day Deep Dive",
-    "description": "Thorough codebase, performance, and security evaluation for pre-launch applications, identifying bottlenecks before release.",
+    "iconSvg": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\" ry=\"2\"></rect><line x1=\"12\" y1=\"18\" x2=\"12.01\" y2=\"18\"></line>",
+    "description": "Native Android applications and utility tools built from scratch—designed to save data locally, run background tasks reliably, and publish cleanly to the Google Play Store.",
     "features": [
-      "Security & credential leak audit",
-      "Bundle size & load velocity profiling",
-      "Refactoring roadmap & technical debt triage"
-    ]
+      "Kotlin & Modern Jetpack Compose UI",
+      "Local Room DB & background workers",
+      "Play Console release pipeline readiness"
+    ],
+    "timeline": "Typical Horizon: 3 to 5 Weeks"
   }
 ]
