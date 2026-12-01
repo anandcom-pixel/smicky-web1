@@ -3587,7 +3587,7 @@
 
               <div class="scope-submit-row">
                 <div style="font-size: 0.8rem; color: #4A3B32;">
-                  Submitting logs your scope securely and opens a pre-filled email draft to <strong>anand.com@gmail.com</strong>.
+                  Submitting dispatches your calculated sprint scope directly to Anand (<strong>anand.com@gmail.com</strong>).
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                   <button type="button" class="filter-pill" onclick="closeScopeBuilder()" style="padding: 10px 18px;">Close / Back</button>
@@ -3596,6 +3596,11 @@
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                   </button>
                 </div>
+              </div>
+
+              <div id="scopeSubmitConfirmation" role="status" aria-live="polite" style="display: none; margin-top: 16px; padding: 14px 18px; border-radius: var(--radius-sm); background: #ECFDF5; border: 1px solid #6EE7B7; color: #065F46; font-size: 0.88rem; font-weight: 600; align-items: center; gap: 10px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span id="scopeSubmitConfirmationText">Scope submitted! A confirmation has been dispatched to Anand.</span>
               </div>
             </div>
           </div>
@@ -5583,6 +5588,15 @@
           const mods = Array.isArray(lead.modules) ? lead.modules : [];
           const modHtml = mods.map(m => `<span style="display:inline-block; background: rgba(137,81,41,0.1); color: #895129; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; margin: 2px 4px 2px 0;">${escapeHtml(m)}</span>`).join('');
           const notesHtml = lead.projectNotes ? `<div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(137,81,41,0.18); color: #4A3B32; font-size: 0.79rem;"><strong>Notes:</strong> ${escapeHtml(lead.projectNotes)}</div>` : '';
+          const toAddr = Array.isArray(lead.to) ? lead.to.join(', ') : (lead.to || 'anand.com@gmail.com');
+          const msgSubject = (lead.message && lead.message.subject) ? lead.message.subject : '';
+          const deliveryState = (lead.delivery && lead.delivery.state) ? String(lead.delivery.state) : '';
+          const emailMetaHtml = msgSubject ? `
+            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(137,81,41,0.16); font-size: 0.75rem; color: #4A3B32;">
+              <div><strong>Email To:</strong> <span style="font-family: var(--font-mono);">${escapeHtml(toAddr)}</span>${deliveryState ? ` &bull; <span style="font-family: var(--font-mono); font-weight: 700; color: ${deliveryState === 'ERROR' ? '#B91C1C' : '#065F46'};">${escapeHtml(deliveryState)}</span>` : ''}</div>
+              <div style="margin-top: 2px;"><strong>Subject:</strong> ${escapeHtml(msgSubject)}</div>
+            </div>
+          ` : '';
           return `
             <div class="admin-lead-item">
               <div class="admin-lead-header">
@@ -5594,6 +5608,7 @@
               </div>
               <div style="margin: 4px 0;">${modHtml}</div>
               ${notesHtml}
+              ${emailMetaHtml}
               <div style="margin-top: 5px; font-family: var(--font-mono); font-size: 0.7rem; color: #78665B;">
                 Submitted: ${escapeHtml(lead.createdAtFormatted || 'Just now')}
               </div>
@@ -7310,9 +7325,15 @@
         resultPanel.classList.add('visible');
       }
 
+      const confirmBanner = document.getElementById('scopeSubmitConfirmation');
+      if (confirmBanner && !silent) {
+        confirmBanner.style.display = 'none';
+      }
+
       lastCalculatedScope = {
         modules: selectedList.map(m => m.title),
         moduleIds: selectedList.map(m => m.id),
+        selectedDetails: selectedList,
         estimatedWindow,
         deliverables: selectedList.map(m => `${m.title} (${m.windowLabel}):\n  - ${m.phases.join('\n  - ')}`).join('\n\n')
       };
@@ -7321,13 +7342,20 @@
     }
 
     async function submitScopeToFounder() {
-      const scope = calculateScopeBreakdown(false);
-      if (!scope) return;
+      const scope = calculateScopeBreakdown(true);
+      if (!scope) {
+        if (typeof showToast === 'function') {
+          showToast('Please select at least one engineering module first.');
+        }
+        return;
+      }
 
       const nameEl = document.getElementById('scopeClientName');
       const emailEl = document.getElementById('scopeClientEmail');
       const notesEl = document.getElementById('scopeProjectNotes');
       const submitBtn = document.getElementById('submitScopeBtn');
+      const confirmBanner = document.getElementById('scopeSubmitConfirmation');
+      const confirmText = document.getElementById('scopeSubmitConfirmationText');
 
       const clientName = nameEl ? nameEl.value.trim() : '';
       const clientEmail = emailEl ? emailEl.value.trim() : '';
@@ -7342,40 +7370,18 @@
         return;
       }
 
+      if (confirmBanner) {
+        confirmBanner.style.display = 'none';
+      }
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.style.opacity = '0.75';
       }
 
-      let savedToFirestore = false;
-      try {
-        if (typeof window.saveScopeLeadToFirestore === 'function') {
-          await window.saveScopeLeadToFirestore({
-            clientName,
-            clientEmail,
-            modules: scope.modules,
-            moduleIds: scope.moduleIds,
-            estimatedWindow: scope.estimatedWindow,
-            deliverablesSummary: scope.deliverables,
-            projectNotes,
-            source: 'Scope Builder'
-          });
-          savedToFirestore = true;
-        }
-      } catch (err) {
-        console.warn('[Firestore Lead Save Error]', err);
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.style.opacity = '1';
-        }
-      }
-
       const subject = `Scope Builder Lead: ${scope.modules.join(' + ')} (${scope.estimatedWindow}) — ${clientName}`;
-      const bodyLines = [
-        'Hi Anandovsky,',
-        '',
-        'I configured a sprint scope using the Interactive Scope Builder:',
+      const textLines = [
+        'New Scope Builder submission from Anandovsky Studio:',
         '',
         `Client Name: ${clientName}`,
         `Client Email: ${clientEmail}`,
@@ -7385,27 +7391,93 @@
         'Phase-by-Phase Deliverables:',
         scope.deliverables,
         '',
-        `Project Notes: ${projectNotes || 'None provided'}`,
-        '',
-        'Best regards,',
-        clientName
+        `Project Notes: ${projectNotes || 'None provided'}`
       ];
-      const mailtoUrl = `mailto:anand.com@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-      const mailLink = document.createElement('a');
-      mailLink.href = mailtoUrl;
-      mailLink.style.display = 'none';
-      document.body.appendChild(mailLink);
-      mailLink.click();
-      document.body.removeChild(mailLink);
+      const textBody = textLines.join('\n');
 
-      if (typeof showToast === 'function') {
-        showToast(savedToFirestore
-          ? 'Scope saved to Firestore & email draft opened for anand.com@gmail.com'
-          : 'Scope ready — opening email draft for anand.com@gmail.com');
-      }
+      const phasesHtml = (scope.selectedDetails || []).map(mod => `
+        <div style="margin-bottom: 12px; padding: 12px; background: #FAF7F2; border-left: 3px solid #895129;">
+          <strong>${escapeHtml(mod.title)} (${escapeHtml(mod.windowLabel)})</strong>
+          <ul style="margin: 6px 0 0 18px; padding: 0;">
+            ${mod.phases.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
 
-      if (isAdminLoggedIn()) {
-        loadRecentScopeLeads();
+      const htmlBody = `
+        <div style="font-family: Arial, sans-serif; color: #1E1512; max-width: 640px;">
+          <h2 style="color: #895129; margin-bottom: 8px;">New Scope Builder Lead</h2>
+          <p style="margin: 0 0 12px 0;">A visitor submitted a sprint scope configuration on <strong>smicky-web1</strong>.</p>
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
+            <tr><td style="padding: 6px 0; font-weight: bold;">Client Name:</td><td>${escapeHtml(clientName)}</td></tr>
+            <tr><td style="padding: 6px 0; font-weight: bold;">Client Email:</td><td>${escapeHtml(clientEmail)}</td></tr>
+            <tr><td style="padding: 6px 0; font-weight: bold;">Selected Modules:</td><td>${escapeHtml(scope.modules.join(', '))}</td></tr>
+            <tr><td style="padding: 6px 0; font-weight: bold;">Estimated Sprint Window:</td><td><strong>${escapeHtml(scope.estimatedWindow)}</strong></td></tr>
+          </table>
+          <h3 style="color: #895129; margin-bottom: 8px;">Phase-by-Phase Deliverables</h3>
+          ${phasesHtml}
+          <p style="margin-top: 14px;"><strong>Project Notes:</strong> ${escapeHtml(projectNotes || 'None provided')}</p>
+        </div>
+      `;
+
+      try {
+        if (typeof window.saveScopeLeadToFirestore !== 'function') {
+          await new Promise(r => setTimeout(r, 700));
+        }
+        if (typeof window.saveScopeLeadToFirestore !== 'function') {
+          throw new Error('Firebase Firestore SDK is not ready yet. Please refresh and try again.');
+        }
+
+        await window.saveScopeLeadToFirestore({
+          to: 'anand.com@gmail.com',
+          replyTo: clientEmail,
+          message: {
+            subject,
+            text: textBody,
+            html: htmlBody
+          },
+          clientName,
+          clientEmail,
+          modules: scope.modules,
+          moduleIds: scope.moduleIds,
+          estimatedWindow: scope.estimatedWindow,
+          deliverablesSummary: scope.deliverables,
+          projectNotes,
+          source: 'Scope Builder'
+        });
+
+        if (confirmBanner && confirmText) {
+          confirmBanner.style.background = '#ECFDF5';
+          confirmBanner.style.borderColor = '#6EE7B7';
+          confirmBanner.style.color = '#065F46';
+          confirmText.textContent = 'Scope submitted! A confirmation has been dispatched to Anand.';
+          confirmBanner.style.display = 'flex';
+        }
+
+        if (typeof showToast === 'function') {
+          showToast('Scope submitted! A confirmation has been dispatched to Anand.');
+        }
+
+        if (isAdminLoggedIn()) {
+          loadRecentScopeLeads();
+        }
+      } catch (err) {
+        console.warn('[Firestore Lead Save Error]', err);
+        if (confirmBanner && confirmText) {
+          confirmBanner.style.background = '#FEF2F2';
+          confirmBanner.style.borderColor = '#FCA5A5';
+          confirmBanner.style.color = '#B91C1C';
+          confirmText.textContent = 'Unable to save scope to Firestore: ' + (err && err.message ? err.message : 'Please check connection/rules and retry.');
+          confirmBanner.style.display = 'flex';
+        }
+        if (typeof showToast === 'function') {
+          showToast('Could not save lead to Firestore. Please retry.');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+        }
       }
     }
 
