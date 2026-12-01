@@ -952,329 +952,93 @@
       border-color: var(--accent-gold);
     }
 
-    /* Interactive Scope Builder Panel (#FDFBD4 Cream + #895129 Warm Brown Theme) */
-    .scope-builder-section {
-      padding: 56px 0 36px 0;
-      display: none;
-      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .scope-builder-section.open {
-      display: block;
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .scope-builder-shell {
-      background: #FDFBD4;
-      border: 2px solid #895129;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 22px 54px rgba(44, 30, 26, 0.16);
-    }
-
-    .scope-builder-header {
-      background: #895129;
-      color: #FFFFFF;
-      padding: 28px 36px;
+    /* Unified Compact Scope Builder inside Enquiries Card */
+    .enquiry-scope-group {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .scope-pill-group {
+      display: flex;
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(253, 251, 214, 0.25);
+      gap: 7px;
     }
 
-    .scope-builder-header .section-tag {
-      color: #FDFBD6;
-      margin-bottom: 6px;
-    }
-
-    .scope-builder-header h2 {
-      font-size: clamp(1.45rem, 3vw, 1.95rem);
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-bottom: 6px;
-      letter-spacing: -0.015em;
-    }
-
-    .scope-builder-header p {
-      color: #FDFBD6;
-      font-size: 0.92rem;
-      max-width: 650px;
-      line-height: 1.55;
-      margin: 0;
-    }
-
-    .scope-close-btn {
-      background: rgba(253, 251, 214, 0.14);
-      border: 1px solid rgba(253, 251, 214, 0.45);
-      color: #FFFFFF;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 9px 16px;
+    .scope-pill,
+    .scope-chip {
+      background: #FFFFFF;
+      border: 1px solid rgba(137, 81, 41, 0.28);
+      color: #2C1E1A;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 11px;
       border-radius: var(--radius-full);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       transition: all var(--transition-fast);
-      flex-shrink: 0;
+      line-height: 1.25;
     }
 
-    .scope-close-btn:hover {
-      background: #FDFBD4;
-      color: #895129;
-    }
-
-    .scope-builder-body {
-      padding: 32px 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
-    }
-
-    .scope-step-label {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #895129;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .scope-modules-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .scope-module-card {
-      background: #FFFFFF;
-      border: 1.5px solid rgba(137, 81, 41, 0.24);
-      border-radius: var(--radius-md);
-      padding: 20px 20px 18px 20px;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      position: relative;
-      user-select: none;
-      text-align: left;
-    }
-
-    .scope-module-card:hover {
+    .scope-pill:hover,
+    .scope-chip:hover {
       border-color: #895129;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(137, 81, 41, 0.12);
+      background: #FAF7F2;
     }
 
-    .scope-module-card.selected {
-      background: linear-gradient(155deg, #FFFDF5 0%, #FBF3DF 100%);
+    .scope-pill.active {
+      background: #895129;
       border-color: #895129;
-      box-shadow: 0 0 0 2px rgba(137, 81, 41, 0.22), 0 10px 26px rgba(137, 81, 41, 0.14);
+      color: #FDFBD4;
+      box-shadow: 0 3px 10px rgba(137, 81, 41, 0.22);
     }
 
-    .scope-module-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .scope-module-title {
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: #1E1512;
-      line-height: 1.3;
-    }
-
-    .scope-module-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 2px solid rgba(137, 81, 41, 0.45);
+    .scope-chip-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(137, 81, 41, 0.45);
       background: #FFFFFF;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      color: #FFFFFF;
       flex-shrink: 0;
-      color: #FFFFFF;
       transition: all var(--transition-fast);
     }
 
-    .scope-module-card.selected .scope-module-check {
+    .scope-chip.active {
+      background: #FBF3DF;
+      border-color: #895129;
+      color: #1E1512;
+      box-shadow: 0 2px 8px rgba(137, 81, 41, 0.14);
+    }
+
+    .scope-chip.active .scope-chip-box {
       background: #895129;
       border-color: #895129;
     }
 
-    .scope-module-window {
-      display: inline-flex;
-      align-items: center;
-      align-self: flex-start;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #895129;
-      background: rgba(137, 81, 41, 0.1);
-      border: 1px solid rgba(137, 81, 41, 0.22);
-      padding: 3px 10px;
-      border-radius: var(--radius-full);
-    }
-
-    .scope-module-summary {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .scope-inputs-card {
+    .live-scope-summary {
       background: #FAF7F2;
-      border: 1px solid rgba(137, 81, 41, 0.2);
-      border-radius: var(--radius-md);
-      padding: 22px 24px;
+      border: 1px solid rgba(137, 81, 41, 0.25);
+      border-left: 3px solid #895129;
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .scope-inputs-card .form-label {
-      color: #1E1512;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
       font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .scope-inputs-card .form-input,
-    .scope-inputs-card .form-textarea {
-      background: #FFFFFF;
-      border: 1px solid rgba(44, 30, 26, 0.18);
-      color: #1E1512;
-      padding: 10px 14px;
-    }
-
-    .scope-inputs-card .form-input::placeholder,
-    .scope-inputs-card .form-textarea::placeholder {
-      color: #8C7A6E;
-    }
-
-    .scope-inputs-card .form-input:focus,
-    .scope-inputs-card .form-textarea:focus {
-      background: #FFFFFF;
-      border-color: #895129;
-      box-shadow: 0 0 0 3px rgba(137, 81, 41, 0.15);
-    }
-
-    .scope-actions-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .scope-calc-btn {
-      background: #895129;
-      color: #FFFFFF;
-      border: 1px solid #6F3F1D;
-      border-radius: var(--radius-sm);
-      padding: 12px 24px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all var(--transition-fast);
-      box-shadow: 0 4px 16px rgba(137, 81, 41, 0.25);
-    }
-
-    .scope-calc-btn:hover {
-      background: #74421F;
-      transform: translateY(-1px);
-    }
-
-    .scope-result-panel {
-      display: none;
-      background: #FFFFFF;
-      border: 1.5px solid #895129;
-      border-radius: var(--radius-md);
-      padding: 26px 26px;
-      box-shadow: 0 12px 30px rgba(44, 30, 26, 0.08);
-    }
-
-    .scope-result-panel.visible {
-      display: block;
-      animation: fadeSlideUp 0.25s ease;
-    }
-
-    .scope-result-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(137, 81, 41, 0.18);
-    }
-
-    .scope-total-window-pill {
-      background: #895129;
-      color: #FDFBD4;
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .scope-phases-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .scope-phase-card {
-      background: #FAF7F2;
-      border: 1px solid rgba(137, 81, 41, 0.18);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-    }
-
-    .scope-phase-card h4 {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #895129;
-      margin-bottom: 8px;
-    }
-
-    .scope-phase-card ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.84rem;
       color: #2C1E1A;
-      line-height: 1.55;
     }
 
-    .scope-submit-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-top: 16px;
-      border-top: 1px solid rgba(137, 81, 41, 0.16);
+    .live-scope-summary-item strong {
+      color: #895129;
     }
 
     /* Admin Recent Scope Leads Viewer */
@@ -1314,20 +1078,6 @@
       color: #FDFBD4;
       padding: 2px 8px;
       border-radius: var(--radius-full);
-    }
-
-    @media (max-width: 768px) {
-      .scope-modules-grid {
-        grid-template-columns: 1fr;
-      }
-      .scope-builder-header,
-      .scope-builder-body {
-        padding: 22px 18px;
-      }
-      .scope-inputs-card,
-      .scope-result-panel {
-        padding: 18px 16px;
-      }
     }
 
     .inquiry-form {
@@ -3252,9 +3002,9 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
           Dashboard
         </a>
-        <a href="#section-scope-builder" class="nav-link" id="scopeBuilderNavLink" onclick="openScopeBuilder(event)" style="color: var(--accent-gold-light); font-weight: 600;">
+        <a href="#contact" class="nav-link" data-target="contact" id="enquiriesNavLink" style="color: var(--accent-gold-light); font-weight: 600;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-          Scope Builder
+          Enquiries
         </a>
         <a href="https://anandovsky.com" target="_blank" rel="noopener noreferrer" class="nav-link" style="color: var(--accent-gold); font-weight: 700;" title="anandovsky.com">anandovsky.com ↗</a>
       </nav>
@@ -3337,8 +3087,8 @@
         <span><span class="mobile-nav-num">04.</span> Dashboard (Sprint Milestones &amp; QA)</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </a>
-      <a href="#section-scope-builder" class="mobile-nav-link" onclick="openScopeBuilder(event); toggleMobileMenu();" style="color: #FBBF24;">
-        <span><span class="mobile-nav-num">05.</span> Scope Builder (Sprint Calculator)</span>
+      <a href="#contact" class="mobile-nav-link" onclick="toggleMobileMenu();" style="color: #FBBF24;">
+        <span><span class="mobile-nav-num">05.</span> Enquiries (Scope Builder)</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </a>
       <a href="https://anandovsky.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-link" onclick="toggleMobileMenu()" style="color: var(--accent-gold);">
@@ -3477,137 +3227,6 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE SCOPE BUILDER PANEL (Toggled via Scope Builder Nav Item) -->
-    <section class="scope-builder-section" id="section-scope-builder" aria-label="Interactive Scope Builder">
-      <div class="container">
-        <div class="scope-builder-shell">
-          <div class="scope-builder-header">
-            <div>
-              <span class="section-tag">// Interactive Scope Builder</span>
-              <h2>Build Your Trial Sprint Scope</h2>
-              <p>
-                Select one or more engineering modules below, add your project notes, and instantly calculate your estimated sprint window and phase-by-phase deliverables.
-              </p>
-            </div>
-            <button type="button" class="scope-close-btn" onclick="closeScopeBuilder()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-              <span>Close / Back</span>
-            </button>
-          </div>
-
-          <div class="scope-builder-body">
-            <div>
-              <span class="scope-step-label">Step 01 &mdash; Select Engineering Modules (Multi-Select)</span>
-              <div class="scope-modules-grid" id="scopeModulesGrid">
-                <div class="scope-module-card" role="button" tabindex="0" data-module-id="mvp" onclick="toggleScopeModule('mvp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleScopeModule('mvp');}">
-                  <div class="scope-module-top">
-                    <div class="scope-module-title">a) Rapid MVP Trial Sprint</div>
-                    <div class="scope-module-check" aria-hidden="true">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    </div>
-                  </div>
-                  <span class="scope-module-window">7-10 Days</span>
-                  <p class="scope-module-summary">Core functional web prototype, responsive UI, Vercel/Firebase deployment</p>
-                </div>
-
-                <div class="scope-module-card" role="button" tabindex="0" data-module-id="fullstack" onclick="toggleScopeModule('fullstack')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleScopeModule('fullstack');}">
-                  <div class="scope-module-top">
-                    <div class="scope-module-title">b) Full-Stack &amp; Custom Platform</div>
-                    <div class="scope-module-check" aria-hidden="true">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    </div>
-                  </div>
-                  <span class="scope-module-window">14-21 Days</span>
-                  <p class="scope-module-summary">Cloud database, role-based access, custom API/dashboard workflows</p>
-                </div>
-
-                <div class="scope-module-card" role="button" tabindex="0" data-module-id="android" onclick="toggleScopeModule('android')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleScopeModule('android');}">
-                  <div class="scope-module-top">
-                    <div class="scope-module-title">c) Android Engineering &amp; Tools</div>
-                    <div class="scope-module-check" aria-hidden="true">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    </div>
-                  </div>
-                  <span class="scope-module-window">10-14 Days</span>
-                  <p class="scope-module-summary">Native Android/Kotlin build, offline-first storage, Play Store readiness</p>
-                </div>
-
-                <div class="scope-module-card" role="button" tabindex="0" data-module-id="ai-rag" onclick="toggleScopeModule('ai-rag')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleScopeModule('ai-rag');}">
-                  <div class="scope-module-top">
-                    <div class="scope-module-title">d) AI Workflow &amp; RAG Automation</div>
-                    <div class="scope-module-check" aria-hidden="true">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    </div>
-                  </div>
-                  <span class="scope-module-window">7-14 Days</span>
-                  <p class="scope-module-summary">Gemini/LLM integration, automated content/data pipelines, vector search</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="scope-inputs-card">
-              <span class="scope-step-label" style="margin-bottom: 4px;">Step 02 &mdash; Your Details &amp; Project Notes</span>
-              <div class="form-group-row">
-                <div class="form-group">
-                  <label class="form-label" for="scopeClientName">Client Name</label>
-                  <input class="form-input" type="text" id="scopeClientName" placeholder="Your name" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="scopeClientEmail">Client Email</label>
-                  <input class="form-input" type="email" id="scopeClientEmail" placeholder="you@company.com" />
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="scopeProjectNotes">Optional Project Notes</label>
-                <textarea class="form-textarea" id="scopeProjectNotes" style="min-height: 76px;" placeholder="Share key user flows, target launch window, or existing tools/APIs..."></textarea>
-              </div>
-              <div class="scope-actions-bar">
-                <span id="scopeSelectionHint" style="font-size: 0.82rem; color: #4A3B32; font-family: var(--font-mono);">0 module(s) selected</span>
-                <button type="button" class="scope-calc-btn" onclick="calculateScopeBreakdown()">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                  <span>Calculate Scope</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="scope-result-panel" id="scopeResultPanel" aria-live="polite">
-              <div class="scope-result-top">
-                <div>
-                  <span class="scope-step-label" style="margin-bottom: 4px;">Step 03 &mdash; Calculated Sprint Breakdown</span>
-                  <h3 style="font-size: 1.25rem; font-weight: 800; color: #1E1512; margin: 0;" id="scopeResultTitle">Sprint Scope &amp; Deliverables</h3>
-                </div>
-                <div class="scope-total-window-pill" id="scopeTotalWindowPill">
-                  Total Estimated Sprint Window: 7-10 Days
-                </div>
-              </div>
-
-              <div class="scope-phases-list" id="scopePhasesList">
-                <!-- Populated dynamically by calculateScopeBreakdown() -->
-              </div>
-
-              <div class="scope-submit-row">
-                <div style="font-size: 0.8rem; color: #4A3B32;">
-                  Submitting dispatches your calculated sprint scope directly to Anand (<strong>anand.com@gmail.com</strong>).
-                </div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                  <button type="button" class="filter-pill" onclick="closeScopeBuilder()" style="padding: 10px 18px;">Close / Back</button>
-                  <button type="button" id="submitScopeBtn" class="form-submit-btn" onclick="submitScopeToFounder()" style="margin-top: 0; padding: 12px 24px;">
-                    <span>Submit Scope to Founder</span>
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                  </button>
-                </div>
-              </div>
-
-              <div id="scopeSubmitConfirmation" role="status" aria-live="polite" style="display: none; margin-top: 16px; padding: 14px 18px; border-radius: var(--radius-sm); background: #ECFDF5; border: 1px solid #6EE7B7; color: #065F46; font-size: 0.88rem; font-weight: 600; align-items: center; gap: 10px;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span id="scopeSubmitConfirmationText">Scope submitted! A confirmation has been dispatched to Anand.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- SECTION 1: "FOR ME" (Client Services & Hiring) -->
     <section class="section-wrap" id="section-me">
       <div class="container">
@@ -3657,14 +3276,65 @@
             </div>
           </div>
 
-          <!-- Client Enquiry Form Card -->
+          <!-- Unified Enquiries Scope Builder Card -->
           <div class="direct-enquiry-card">
             <div class="direct-enquiry-header">
-              <h4 class="direct-enquiry-title">Start a Trial Sprint Enquiry</h4>
+              <h4 class="direct-enquiry-title">Enquiries</h4>
               <span class="direct-enquiry-badge">To: anand.com@gmail.com</span>
             </div>
 
             <form id="directEnquiryForm" class="inquiry-form" onsubmit="handleDirectEnquirySubmit(event)">
+              <div class="enquiry-scope-group">
+                <label class="form-label">Service Track</label>
+                <div class="scope-pill-group" id="enquiryTrackPills">
+                  <button type="button" class="scope-pill active" data-track="Rapid MVP Trial Sprint" onclick="selectEnquiryTrack(this)">Rapid MVP Trial Sprint</button>
+                  <button type="button" class="scope-pill" data-track="Full-Stack &amp; Custom Platforms" onclick="selectEnquiryTrack(this)">Full-Stack &amp; Custom Platforms</button>
+                  <button type="button" class="scope-pill" data-track="Android Engineering &amp; Tools" onclick="selectEnquiryTrack(this)">Android Engineering &amp; Tools</button>
+                  <button type="button" class="scope-pill" data-track="AI Workflow &amp; RAG Automation" onclick="selectEnquiryTrack(this)">AI Workflow &amp; RAG Automation</button>
+                </div>
+              </div>
+
+              <div class="enquiry-scope-group">
+                <label class="form-label">Scope Modules (Multi-Select)</label>
+                <div class="scope-pill-group" id="enquiryModuleChips">
+                  <button type="button" class="scope-chip" data-module="UI/UX &amp; Frontend" onclick="toggleEnquiryModule(this)">
+                    <span class="scope-chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    <span>UI/UX &amp; Frontend</span>
+                  </button>
+                  <button type="button" class="scope-chip" data-module="Backend / REST API" onclick="toggleEnquiryModule(this)">
+                    <span class="scope-chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    <span>Backend / REST API</span>
+                  </button>
+                  <button type="button" class="scope-chip" data-module="Database &amp; Auth" onclick="toggleEnquiryModule(this)">
+                    <span class="scope-chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    <span>Database &amp; Auth</span>
+                  </button>
+                  <button type="button" class="scope-chip" data-module="AI / LLM Integration" onclick="toggleEnquiryModule(this)">
+                    <span class="scope-chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    <span>AI / LLM Integration</span>
+                  </button>
+                  <button type="button" class="scope-chip" data-module="Play Store / Deployment" onclick="toggleEnquiryModule(this)">
+                    <span class="scope-chip-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    <span>Play Store / Deployment</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="enquiry-scope-group">
+                <label class="form-label">Target Timeline</label>
+                <div class="scope-pill-group" id="enquiryTimelinePills">
+                  <button type="button" class="scope-pill active" data-timeline="1–2 Weeks (Sprint)" onclick="selectEnquiryTimeline(this)">1–2 Weeks (Sprint)</button>
+                  <button type="button" class="scope-pill" data-timeline="3–4 Weeks" onclick="selectEnquiryTimeline(this)">3–4 Weeks</button>
+                  <button type="button" class="scope-pill" data-timeline="Flexible / Ongoing" onclick="selectEnquiryTimeline(this)">Flexible / Ongoing</button>
+                </div>
+              </div>
+
+              <div class="live-scope-summary" id="liveScopeSummaryStrip" aria-live="polite">
+                <span class="live-scope-summary-item"><strong>Track:</strong> <span id="summaryTrackValue">Rapid MVP Trial Sprint</span></span>
+                <span class="live-scope-summary-item"><strong>Modules:</strong> <span id="summaryModulesCount">0 selected</span></span>
+                <span class="live-scope-summary-item"><strong>Est. Window:</strong> <span id="summaryWindowValue">1–2 Weeks (Sprint)</span></span>
+              </div>
+
               <div class="form-group-row">
                 <div class="form-group">
                   <label class="form-label" for="enquiryName">Name</label>
@@ -3677,29 +3347,19 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="enquiryService">Service Needed</label>
-                <select class="form-select" id="enquiryService" name="service" required>
-                  <option value="Rapid MVP Trial Sprint">Rapid MVP Trial Sprint</option>
-                  <option value="Full-Stack &amp; Custom Platforms">Full-Stack &amp; Custom Platforms</option>
-                  <option value="Android Engineering &amp; Tools">Android Engineering &amp; Tools</option>
-                  <option value="Other / Custom">Other / Custom</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="enquiryDetails">Project Details</label>
-                <textarea class="form-textarea" id="enquiryDetails" name="details" required placeholder="Share your product concept, goals, or target timeline..."></textarea>
+                <label class="form-label" for="enquiryDetails">Project Notes</label>
+                <textarea class="form-textarea" id="enquiryDetails" name="details" required placeholder="Brief overview of your concept, goals, or existing codebase..."></textarea>
               </div>
 
               <button type="submit" id="directEnquirySubmitBtn" class="form-submit-btn" style="width: 100%; margin-top: 2px;">
-                <span>Send Direct Proposal</span>
+                <span>Submit Enquiry &amp; Scope</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
               </button>
             </form>
 
             <div id="directEnquiryConfirmation" role="status" aria-live="polite" style="display: none; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); background: #ECFDF5; border: 1px solid #6EE7B7; color: #065F46; font-size: 0.84rem; font-weight: 600; align-items: center; gap: 8px;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span id="directEnquiryConfirmationText">Proposal sent! A confirmation has been dispatched to Anand.</span>
+              <span id="directEnquiryConfirmationText">Enquiry &amp; scope submitted! A confirmation has been dispatched to Anand.</span>
             </div>
 
             <div class="direct-enquiry-fallback">
@@ -4204,8 +3864,7 @@
             <li class="footer-link-item"><a href="#section-me">For Me (Services)</a></li>
             <li class="footer-link-item"><a href="#section-you">For You (Blueprints)</a></li>
             <li class="footer-link-item"><a href="#section-projects">Projects &amp; Demos</a></li>
-            <li class="footer-link-item"><a href="#section-scope-builder" onclick="openScopeBuilder(event)">Scope Builder</a></li>
-            <li class="footer-link-item"><a href="#contact">Client Inquiries</a></li>
+            <li class="footer-link-item"><a href="#contact">Enquiries &amp; Scope Builder</a></li>
             <li class="footer-link-item"><button onclick="handleAdminAuthClick()" style="background: none; border: none; padding: 0; font: inherit; color: var(--text-on-espresso-subtle); cursor: pointer; text-decoration: underline;">Admin Portal</button></li>
 
           </ul>
@@ -5590,23 +5249,33 @@
         }
 
         container.innerHTML = leads.map(lead => {
-          const mods = Array.isArray(lead.modules) ? lead.modules : [];
+          const mods = Array.isArray(lead.selectedModules)
+            ? lead.selectedModules
+            : (Array.isArray(lead.modules) ? lead.modules : []);
+          const displayName = lead.name || lead.clientName || 'Unnamed Client';
+          const displayEmail = lead.email || lead.clientEmail || '';
+          const displayService = lead.service || '';
+          const displayWindow = lead.timeline || lead.estimatedWindow || 'Custom Window';
+          const displayNotes = lead.projectDetails || lead.projectNotes || '';
+          const displayTime = lead.createdAtFormatted || (lead.timestamp ? new Date(lead.timestamp).toLocaleString() : 'Just now');
           const modHtml = mods.map(m => `<span style="display:inline-block; background: rgba(137,81,41,0.1); color: #895129; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; margin: 2px 4px 2px 0;">${escapeHtml(m)}</span>`).join('');
-          const notesHtml = lead.projectNotes ? `<div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(137,81,41,0.18); color: #4A3B32; font-size: 0.79rem;"><strong>Notes:</strong> ${escapeHtml(lead.projectNotes)}</div>` : '';
+          const trackHtml = displayService ? `<div style="font-size: 0.76rem; color: #895129; font-weight: 700; margin: 4px 0 2px 0;">Track: ${escapeHtml(displayService)}</div>` : '';
+          const notesHtml = displayNotes ? `<div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(137,81,41,0.18); color: #4A3B32; font-size: 0.79rem;"><strong>Notes:</strong> ${escapeHtml(displayNotes)}</div>` : '';
           const sourceLabel = lead.source ? ` &bull; ${escapeHtml(lead.source)}` : '';
           return `
             <div class="admin-lead-item">
               <div class="admin-lead-header">
                 <div>
-                  <strong style="color: #1E1512;">${escapeHtml(lead.clientName || 'Unnamed Client')}</strong>
-                  <span style="color: #78665B; font-family: var(--font-mono); font-size: 0.75rem; margin-left: 6px;">${escapeHtml(lead.clientEmail || '')}</span>
+                  <strong style="color: #1E1512;">${escapeHtml(displayName)}</strong>
+                  <span style="color: #78665B; font-family: var(--font-mono); font-size: 0.75rem; margin-left: 6px;">${escapeHtml(displayEmail)}</span>
                 </div>
-                <span class="admin-lead-window">${escapeHtml(lead.estimatedWindow || 'Custom Window')}</span>
+                <span class="admin-lead-window">${escapeHtml(displayWindow)}</span>
               </div>
+              ${trackHtml}
               <div style="margin: 4px 0;">${modHtml}</div>
               ${notesHtml}
               <div style="margin-top: 5px; font-family: var(--font-mono); font-size: 0.7rem; color: #78665B;">
-                Submitted: ${escapeHtml(lead.createdAtFormatted || 'Just now')}${sourceLabel}
+                Submitted: ${escapeHtml(displayTime)}${sourceLabel}
               </div>
             </div>
           `;
@@ -6087,12 +5756,65 @@
       renderProjects(category);
     }
 
-    // --- Direct Founder Enquiry Form (Serverless SMTP Dispatch + Firestore Log) ---
+    // --- Unified Enquiries Scope Builder (Firestore Leads + /api/send-scope) ---
+    let activeEnquiryTrack = 'Rapid MVP Trial Sprint';
+    const activeEnquiryModules = new Set();
+    let activeEnquiryTimeline = '1–2 Weeks (Sprint)';
+
+    function selectEnquiryTrack(btn) {
+      if (!btn) return;
+      activeEnquiryTrack = btn.getAttribute('data-track') || 'Rapid MVP Trial Sprint';
+      document.querySelectorAll('#enquiryTrackPills .scope-pill').forEach(p => {
+        p.classList.toggle('active', p === btn);
+      });
+      updateLiveScopeSummary();
+    }
+
+    function toggleEnquiryModule(btn) {
+      if (!btn) return;
+      const mod = btn.getAttribute('data-module');
+      if (!mod) return;
+      if (activeEnquiryModules.has(mod)) {
+        activeEnquiryModules.delete(mod);
+        btn.classList.remove('active');
+      } else {
+        activeEnquiryModules.add(mod);
+        btn.classList.add('active');
+      }
+      updateLiveScopeSummary();
+    }
+
+    function selectEnquiryTimeline(btn) {
+      if (!btn) return;
+      activeEnquiryTimeline = btn.getAttribute('data-timeline') || '1–2 Weeks (Sprint)';
+      document.querySelectorAll('#enquiryTimelinePills .scope-pill').forEach(p => {
+        p.classList.toggle('active', p === btn);
+      });
+      updateLiveScopeSummary();
+    }
+
+    function updateLiveScopeSummary() {
+      const trackEl = document.getElementById('summaryTrackValue');
+      const countEl = document.getElementById('summaryModulesCount');
+      const windowEl = document.getElementById('summaryWindowValue');
+      const modCount = activeEnquiryModules.size;
+
+      if (trackEl) trackEl.textContent = activeEnquiryTrack;
+      if (countEl) countEl.textContent = `${modCount} selected`;
+
+      let estWindow = activeEnquiryTimeline;
+      if (activeEnquiryTimeline === '1–2 Weeks (Sprint)' && modCount >= 4) {
+        estWindow = '2–3 Weeks (Multi-Module Sprint)';
+      } else if (activeEnquiryTimeline === '3–4 Weeks' && modCount >= 4) {
+        estWindow = '3–5 Weeks (Expanded Scope)';
+      }
+      if (windowEl) windowEl.textContent = estWindow;
+    }
+
     async function handleDirectEnquirySubmit(e) {
       e.preventDefault();
       const nameInput = document.getElementById('enquiryName');
       const emailInput = document.getElementById('enquiryEmail');
-      const serviceInput = document.getElementById('enquiryService');
       const detailsInput = document.getElementById('enquiryDetails');
       const submitBtn = document.getElementById('directEnquirySubmitBtn');
       const confirmBanner = document.getElementById('directEnquiryConfirmation');
@@ -6100,12 +5822,17 @@
 
       const name = nameInput ? nameInput.value.trim() : '';
       const email = emailInput ? emailInput.value.trim() : '';
-      const service = serviceInput ? serviceInput.value.trim() : 'Other / Custom';
-      const details = detailsInput ? detailsInput.value.trim() : '';
+      const projectDetails = detailsInput ? detailsInput.value.trim() : '';
+      const service = activeEnquiryTrack;
+      const selectedModules = Array.from(activeEnquiryModules);
+      const timeline = activeEnquiryTimeline;
+      const windowEl = document.getElementById('summaryWindowValue');
+      const estimatedWindow = windowEl ? windowEl.textContent : timeline;
+      const timestamp = new Date().toISOString();
 
-      if (!name || !email || !details) {
+      if (!name || !email || !projectDetails) {
         if (typeof showToast === 'function') {
-          showToast('Please complete your name, email, and project details.');
+          showToast('Please complete your name, email, and project notes.');
         }
         return;
       }
@@ -6116,67 +5843,80 @@
         submitBtn.style.opacity = '0.75';
       }
 
-      const payload = {
+      const leadData = {
         name,
         email,
         service,
-        selectedModules: [service],
-        timeline: 'Direct Enquiry',
-        deliverables: details,
-        estimatedScope: service,
-        notes: details,
-        source: 'Direct Founder Channel'
+        selectedModules,
+        timeline: estimatedWindow,
+        projectDetails,
+        timestamp,
+        deliverables: selectedModules.length > 0 ? selectedModules.join('\n') : service,
+        estimatedScope: `${service} (${estimatedWindow})`,
+        notes: projectDetails,
+        source: 'Enquiries Scope Builder'
       };
 
       try {
-        // Save lead in Firestore (best-effort so SMTP dispatch still runs even if rules/client offline)
-        if (typeof window.saveScopeLeadToFirestore === 'function') {
-          window.saveScopeLeadToFirestore({
-            clientName: name,
-            clientEmail: email,
-            modules: [service],
-            moduleIds: [],
-            estimatedWindow: 'Direct Enquiry',
-            deliverablesSummary: details,
-            projectNotes: details,
-            source: 'Direct Founder Channel'
-          }).catch(err => console.warn('[Firestore Direct Enquiry Warning]', err));
+        if (typeof window.saveScopeLeadToFirestore !== 'function') {
+          await new Promise(r => setTimeout(r, 700));
         }
 
-        const res = await fetch('/api/send-scope', {
+        const firestorePromise = (typeof window.saveScopeLeadToFirestore === 'function')
+          ? window.saveScopeLeadToFirestore({
+              name,
+              email,
+              service,
+              selectedModules,
+              timeline: estimatedWindow,
+              projectDetails,
+              timestamp,
+              source: 'Enquiries Scope Builder'
+            }).catch(err => {
+              console.warn('[Firestore Enquiry Save Warning]', err);
+              return null;
+            })
+          : Promise.resolve(null);
+
+        const emailPromise = fetch('/api/send-scope', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(leadData)
         });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || !json.success) {
-          throw new Error((json && json.error) || 'Failed to send proposal email.');
+
+        const [, emailRes] = await Promise.all([firestorePromise, emailPromise]);
+        const json = await emailRes.json().catch(() => ({}));
+        if (!emailRes.ok || !json.success) {
+          throw new Error((json && json.error) || 'Failed to send enquiry email.');
         }
 
         if (confirmBanner && confirmText) {
           confirmBanner.style.background = '#ECFDF5';
           confirmBanner.style.borderColor = '#6EE7B7';
           confirmBanner.style.color = '#065F46';
-          confirmText.textContent = 'Proposal sent! A confirmation has been dispatched to Anand.';
+          confirmText.textContent = 'Enquiry & scope submitted! A confirmation has been dispatched to Anand.';
           confirmBanner.style.display = 'flex';
         }
         if (typeof showToast === 'function') {
-          showToast('Proposal sent to anand.com@gmail.com!');
+          showToast('Enquiry & scope submitted to Anand!');
         }
         const formEl = document.getElementById('directEnquiryForm');
         if (formEl) formEl.reset();
+        activeEnquiryModules.clear();
+        document.querySelectorAll('#enquiryModuleChips .scope-chip').forEach(c => c.classList.remove('active'));
+        updateLiveScopeSummary();
         if (isAdminLoggedIn()) loadRecentScopeLeads();
       } catch (err) {
-        console.warn('[Direct Enquiry Send Error]', err);
+        console.warn('[Enquiry Send Error]', err);
         if (confirmBanner && confirmText) {
           confirmBanner.style.background = '#FEF2F2';
           confirmBanner.style.borderColor = '#FCA5A5';
           confirmBanner.style.color = '#B91C1C';
-          confirmText.textContent = 'Unable to send proposal right now: ' + (err && err.message ? err.message : 'Please try copying anand.com@gmail.com below.');
+          confirmText.textContent = 'Unable to send enquiry right now: ' + (err && err.message ? err.message : 'Please try copying anand.com@gmail.com below.');
           confirmBanner.style.display = 'flex';
         }
         if (typeof showToast === 'function') {
-          showToast('Could not dispatch proposal email. Please check details and retry.');
+          showToast('Could not dispatch enquiry email. Please check details and retry.');
         }
       } finally {
         if (submitBtn) {
@@ -6631,8 +6371,9 @@
       const hash = (window.location.hash || '').toLowerCase();
       if (path.includes('/dashboard') || path.includes('/deliverables') || hash === '#section-dashboard' || hash === '#dashboard' || hash === '#deliverables') {
         showDashboardView(false);
-      } else if (hash === '#section-scope-builder' || hash === '#scope-builder') {
-        openScopeBuilder(null, false);
+      } else if (hash === '#section-scope-builder' || hash === '#scope-builder' || hash === '#contact') {
+        const contactEl = document.getElementById('contact');
+        if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
       }
     }
 
@@ -7223,286 +6964,6 @@
         downloadApk('FreeIt-v1.4.2-preview.apk', 18.4, 'FreeIt');
       }, 800);
       showToast('Downloading Pocket Catalog official APK & test packages...');
-    }
-
-    // --- Interactive Scope Builder & Calculator ---
-    const SCOPE_MODULES = {
-      'mvp': {
-        id: 'mvp',
-        title: 'Rapid MVP Trial Sprint',
-        minDays: 7,
-        maxDays: 10,
-        windowLabel: '7-10 Days',
-        phases: [
-          'Phase 1 (Days 1-3): Core functional web prototype & responsive UI structure',
-          'Phase 2 (Days 4-7): User login flow, core validation workflow & telemetry hooks',
-          'Phase 3 (Days 8-10): Vercel / Firebase production deployment & QA pass'
-        ]
-      },
-      'fullstack': {
-        id: 'fullstack',
-        title: 'Full-Stack & Custom Platform',
-        minDays: 14,
-        maxDays: 21,
-        windowLabel: '14-21 Days',
-        phases: [
-          'Phase 1 (Days 1-5): Cloud database modeling & role-based access architecture',
-          'Phase 2 (Days 6-15): Custom API endpoints & interactive dashboard workflows',
-          'Phase 3 (Days 16-21): Responsive QA, performance hardening & production launch'
-        ]
-      },
-      'android': {
-        id: 'android',
-        title: 'Android Engineering & Tools',
-        minDays: 10,
-        maxDays: 14,
-        windowLabel: '10-14 Days',
-        phases: [
-          'Phase 1 (Days 1-4): Native Android / Kotlin & Jetpack Compose UI foundation',
-          'Phase 2 (Days 5-10): Offline-first local storage & reliable background workers',
-          'Phase 3 (Days 11-14): Device testing, signed build & Play Store release readiness'
-        ]
-      },
-      'ai-rag': {
-        id: 'ai-rag',
-        title: 'AI Workflow & RAG Automation',
-        minDays: 7,
-        maxDays: 14,
-        windowLabel: '7-14 Days',
-        phases: [
-          'Phase 1 (Days 1-3): Knowledge chunking & vector search indexing setup',
-          'Phase 2 (Days 4-10): Gemini / LLM orchestration & automated content/data pipelines',
-          'Phase 3 (Days 11-14): Prompt guardrails, evaluation checks & live API integration'
-        ]
-      }
-    };
-
-    const selectedScopeModuleIds = new Set();
-    let lastCalculatedScope = null;
-
-    function openScopeBuilder(e, shouldScroll = true) {
-      if (e) e.preventDefault();
-      const section = document.getElementById('section-scope-builder');
-      if (!section) return;
-      section.style.display = 'block';
-      section.classList.add('open');
-      if (shouldScroll) {
-        const header = document.getElementById('siteHeader');
-        const headerHeight = header ? header.offsetHeight : 72;
-        const top = section.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12;
-        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-      }
-    }
-
-    function closeScopeBuilder() {
-      const section = document.getElementById('section-scope-builder');
-      if (!section) return;
-      section.classList.remove('open');
-      section.style.display = 'none';
-      if ((window.location.hash || '').toLowerCase().includes('scope-builder')) {
-        history.replaceState(null, '', window.location.pathname || '/');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleScopeModule(moduleId) {
-      if (!SCOPE_MODULES[moduleId]) return;
-      if (selectedScopeModuleIds.has(moduleId)) {
-        selectedScopeModuleIds.delete(moduleId);
-      } else {
-        selectedScopeModuleIds.add(moduleId);
-      }
-
-      document.querySelectorAll('.scope-module-card').forEach(card => {
-        const id = card.getAttribute('data-module-id');
-        card.classList.toggle('selected', selectedScopeModuleIds.has(id));
-      });
-
-      const hint = document.getElementById('scopeSelectionHint');
-      if (hint) {
-        hint.textContent = selectedScopeModuleIds.size + ' module(s) selected';
-      }
-
-      if (selectedScopeModuleIds.size === 0) {
-        const resultPanel = document.getElementById('scopeResultPanel');
-        if (resultPanel) resultPanel.classList.remove('visible');
-        lastCalculatedScope = null;
-      } else if (lastCalculatedScope) {
-        calculateScopeBreakdown(true);
-      }
-    }
-
-    function calculateScopeBreakdown(silent = false) {
-      if (selectedScopeModuleIds.size === 0) {
-        if (!silent && typeof showToast === 'function') {
-          showToast('Please select at least one engineering module first.');
-        }
-        return null;
-      }
-
-      const selectedList = Array.from(selectedScopeModuleIds).map(id => SCOPE_MODULES[id]).filter(Boolean);
-      const totalMin = selectedList.reduce((acc, m) => acc + m.minDays, 0);
-      const totalMax = selectedList.reduce((acc, m) => acc + m.maxDays, 0);
-      const estimatedWindow = `${totalMin}-${totalMax} Days`;
-
-      const resultPanel = document.getElementById('scopeResultPanel');
-      const totalPill = document.getElementById('scopeTotalWindowPill');
-      const phasesList = document.getElementById('scopePhasesList');
-      const resultTitle = document.getElementById('scopeResultTitle');
-
-      if (totalPill) {
-        totalPill.textContent = `Total Estimated Sprint Window: ${estimatedWindow}`;
-      }
-      if (resultTitle) {
-        resultTitle.textContent = `${selectedList.length} Module${selectedList.length > 1 ? 's' : ''} Selected — Phase-by-Phase Deliverables`;
-      }
-      if (phasesList) {
-        phasesList.innerHTML = selectedList.map(mod => `
-          <div class="scope-phase-card">
-            <h4>${escapeHtml(mod.title)} (${escapeHtml(mod.windowLabel)})</h4>
-            <ul>
-              ${mod.phases.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
-            </ul>
-          </div>
-        `).join('');
-      }
-      if (resultPanel) {
-        resultPanel.classList.add('visible');
-      }
-
-      const confirmBanner = document.getElementById('scopeSubmitConfirmation');
-      if (confirmBanner && !silent) {
-        confirmBanner.style.display = 'none';
-      }
-
-      lastCalculatedScope = {
-        modules: selectedList.map(m => m.title),
-        moduleIds: selectedList.map(m => m.id),
-        selectedDetails: selectedList,
-        estimatedWindow,
-        deliverables: selectedList.map(m => `${m.title} (${m.windowLabel}):\n  - ${m.phases.join('\n  - ')}`).join('\n\n')
-      };
-
-      return lastCalculatedScope;
-    }
-
-    async function submitScopeToFounder() {
-      const scope = calculateScopeBreakdown(true);
-      if (!scope) {
-        if (typeof showToast === 'function') {
-          showToast('Please select at least one engineering module first.');
-        }
-        return;
-      }
-
-      const nameEl = document.getElementById('scopeClientName');
-      const emailEl = document.getElementById('scopeClientEmail');
-      const notesEl = document.getElementById('scopeProjectNotes');
-      const submitBtn = document.getElementById('submitScopeBtn');
-      const confirmBanner = document.getElementById('scopeSubmitConfirmation');
-      const confirmText = document.getElementById('scopeSubmitConfirmationText');
-
-      const clientName = nameEl ? nameEl.value.trim() : '';
-      const clientEmail = emailEl ? emailEl.value.trim() : '';
-      const projectNotes = notesEl ? notesEl.value.trim() : '';
-
-      if (!clientName || !clientEmail) {
-        if (typeof showToast === 'function') {
-          showToast('Please enter your Client Name and Client Email before submitting.');
-        }
-        if (!clientName && nameEl) nameEl.focus();
-        else if (!clientEmail && emailEl) emailEl.focus();
-        return;
-      }
-
-      if (confirmBanner) {
-        confirmBanner.style.display = 'none';
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.75';
-      }
-
-      const leadData = {
-        name: clientName,
-        email: clientEmail,
-        service: scope.modules.join(', '),
-        selectedModules: scope.modules,
-        timeline: scope.estimatedWindow,
-        deliverables: scope.deliverables,
-        estimatedScope: `${scope.modules.join(' + ')} (${scope.estimatedWindow})`,
-        notes: projectNotes,
-        source: 'Scope Builder'
-      };
-
-      try {
-        if (typeof window.saveScopeLeadToFirestore !== 'function') {
-          await new Promise(r => setTimeout(r, 700));
-        }
-
-        const firestorePromise = (typeof window.saveScopeLeadToFirestore === 'function')
-          ? window.saveScopeLeadToFirestore({
-              clientName,
-              clientEmail,
-              modules: scope.modules,
-              moduleIds: scope.moduleIds,
-              estimatedWindow: scope.estimatedWindow,
-              deliverablesSummary: scope.deliverables,
-              projectNotes,
-              source: 'Scope Builder'
-            }).catch(fsErr => {
-              console.warn('[Firestore Lead Save Error]', fsErr);
-              return null;
-            })
-          : Promise.resolve(null);
-
-        const emailPromise = fetch('/api/send-scope', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(leadData)
-        });
-
-        const [, emailRes] = await Promise.all([firestorePromise, emailPromise]);
-        const emailJson = await emailRes.json().catch(() => ({}));
-
-        if (!emailRes.ok || !emailJson.success) {
-          throw new Error((emailJson && emailJson.error) || 'Email service returned an error.');
-        }
-
-        if (confirmBanner && confirmText) {
-          confirmBanner.style.background = '#ECFDF5';
-          confirmBanner.style.borderColor = '#6EE7B7';
-          confirmBanner.style.color = '#065F46';
-          confirmText.textContent = 'Scope submitted! A confirmation has been dispatched to Anand.';
-          confirmBanner.style.display = 'flex';
-        }
-
-        if (typeof showToast === 'function') {
-          showToast('Scope submitted! A confirmation has been dispatched to Anand.');
-        }
-
-        if (isAdminLoggedIn()) {
-          loadRecentScopeLeads();
-        }
-      } catch (err) {
-        console.warn('[Scope Submission Error]', err);
-        if (confirmBanner && confirmText) {
-          confirmBanner.style.background = '#FEF2F2';
-          confirmBanner.style.borderColor = '#FCA5A5';
-          confirmBanner.style.color = '#B91C1C';
-          confirmText.textContent = 'Unable to send scope confirmation right now: ' + (err && err.message ? err.message : 'Please check connection and retry.');
-          confirmBanner.style.display = 'flex';
-        }
-        if (typeof showToast === 'function') {
-          showToast('Could not dispatch scope email. Please retry.');
-        }
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.style.opacity = '1';
-        }
-      }
     }
 
     // --- Toast Helper ---

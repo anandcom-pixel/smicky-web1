@@ -76,8 +76,8 @@ export default async function handler(req, res) {
     const timeline = String(body.timeline || body.estimatedWindow || '').trim();
     const estimatedScope = String(body.estimatedScope || timeline || service || '').trim();
     const deliverables = body.deliverables || body.deliverablesSummary || '';
-    const notes = String(body.notes || body.projectNotes || '').trim();
-    const source = String(body.source || (service && selectedModules.length === 0 ? 'Direct Founder Channel' : 'Scope Builder')).trim();
+    const notes = String(body.projectDetails || body.notes || body.projectNotes || '').trim();
+    const source = String(body.source || (service && selectedModules.length === 0 ? 'Direct Founder Channel' : 'Enquiries Scope Builder')).trim();
 
     if (!submitterName || !submitterEmail) {
       return sendJson(res, 400, {
