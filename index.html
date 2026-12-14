@@ -4147,7 +4147,7 @@
         <div class="form-group-row">
           <div class="form-group">
             <label class="form-label" style="color: var(--text-primary);" for="projectFormTitle">Project Title</label>
-            <input class="form-input" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary);" type="text" id="projectFormTitle" required placeholder="e.g. LingoPulse AI" />
+            <input class="form-input" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary);" type="text" id="projectFormTitle" required placeholder="e.g. Guten App" />
           </div>
           <div class="form-group">
             <label class="form-label" style="color: var(--text-primary);" for="projectFormCategory">Category</label>
@@ -6320,16 +6320,6 @@
         status: 'Verified',
         targetDate: 'Nov 06, 2026',
         notes: 'Schedule-tracking operating rhythm structured around "Day\'s activity" time slots.'
-      },
-      {
-        id: 'del-7',
-        project: 'OmniLedger Micro-Billing',
-        title: 'Production Stripe Webhooks & Sub-50ms Edge Audit',
-        collaborator: 'Client Partner',
-        role: 'Client Venture Partner',
-        status: 'Delivered',
-        targetDate: 'Nov 02, 2026',
-        notes: 'Production payment webhook handlers verified on Vercel Edge.'
       }
     ];
 
@@ -6339,7 +6329,13 @@
         if (!saved) return [...DEFAULT_DELIVERABLES];
         const parsed = JSON.parse(saved);
         if (!Array.isArray(parsed) || parsed.length === 0) return [...DEFAULT_DELIVERABLES];
-        return parsed;
+        const cleaned = parsed.filter(item =>
+          item &&
+          item.id !== 'del-7' &&
+          item.project !== 'OmniLedger Micro-Billing' &&
+          item.project !== 'LingoPulse AI'
+        );
+        return cleaned.length > 0 ? cleaned : [...DEFAULT_DELIVERABLES];
       } catch (e) {
         return [...DEFAULT_DELIVERABLES];
       }
@@ -7112,6 +7108,10 @@
       if (form) {
         delete form.dataset.loggedReportId;
       }
+      const projectSelect = document.getElementById('repProjectSelect');
+      if (projectSelect) {
+        projectSelect.value = 'FreeIt';
+      }
       const submitBtn = document.getElementById('deliverableReportSubmitBtn');
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -7436,10 +7436,10 @@
         <div class="form-group">
           <label class="form-label" style="color: var(--text-primary);" for="repProjectSelect">Target Project</label>
           <select class="form-select" id="repProjectSelect" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary);" required>
-            <option value="FreeIt">FreeIt &mdash; Android Utility &amp; Process Scheduler</option>
+            <option value="FreeIt" selected>FreeIt &mdash; Android Utility &amp; Process Scheduler</option>
             <option value="Pocket Catalog">Pocket Catalog &mdash; Offline B2B PWA / APK</option>
-            <option value="LingoPulse AI">LingoPulse AI &mdash; Edge Voice &amp; French Academy</option>
-            <option value="OmniLedger Micro-Billing">OmniLedger Micro-Billing &mdash; Sub-50ms Stripe</option>
+            <option value="Guten App">Guten App &mdash; German Language Learning Web App</option>
+            <option value="Parlez App">Parlez App &mdash; French Language Learning Web App</option>
           </select>
         </div>
         <div class="form-group">
