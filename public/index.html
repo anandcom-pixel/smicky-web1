@@ -3282,7 +3282,7 @@
         </div>
 
         <p class="hero-subtext">
-          A high-velocity solo laboratory bridging app creation, micro-SaaS systems, and rapid market validation. Explore client trial sprints, free blueprints for builders, and production-tested applications.
+          Practical apps, lightweight tools, and quick starter builds built solo and tested in the real world. Explore client starter builds, free starter ideas for builders, and live apps.
         </p>
 
         <!-- THREE INTERACTIVE GATEWAY BUTTONS -->
@@ -3380,7 +3380,7 @@
         
         <div class="section-header">
           <span class="section-tag">// Pathway 01 &mdash; For Me</span>
-          <h2 class="section-title">Client Services &amp; Solo Trial Sprints</h2>
+          <h2 class="section-title">Client Services &amp; Solo Starter Builds</h2>
           <p class="section-lead">
             Instead of charging you for endless planning meetings, Anandovsky quickly builds a working version of your idea so you can see if customers actually want it before investing heavily.
           </p>
@@ -3404,7 +3404,7 @@
             <span class="section-tag">// Direct Founder Channel</span>
             <h3>Ready to test your venture?</h3>
             <p>
-              Tell me about your product concept or existing codebase. We’ll outline a lean trial sprint, evaluate technical feasibility, and give you an actionable delivery timeline.
+              Tell me about your product concept or existing codebase. We’ll outline a lean starter build, evaluate technical feasibility, and give you an actionable delivery timeline.
             </p>
 
             <div class="trust-bullets">
@@ -3434,7 +3434,7 @@
               <div class="enquiry-scope-group">
                 <label class="form-label">Service Track</label>
                 <div class="scope-pill-group" id="enquiryTrackPills">
-                  <button type="button" class="scope-pill active" data-track="Rapid MVP Trial Sprint" onclick="selectEnquiryTrack(this)">Rapid MVP Trial Sprint</button>
+                  <button type="button" class="scope-pill active" data-track="Client Test Builds" onclick="selectEnquiryTrack(this)">Client Test Builds</button>
                   <button type="button" class="scope-pill" data-track="Full-Stack &amp; Custom Platforms" onclick="selectEnquiryTrack(this)">Full-Stack &amp; Custom Platforms</button>
                   <button type="button" class="scope-pill" data-track="Android Engineering &amp; Tools" onclick="selectEnquiryTrack(this)">Android Engineering &amp; Tools</button>
                   <button type="button" class="scope-pill" data-track="AI Workflow &amp; RAG Automation" onclick="selectEnquiryTrack(this)">AI Workflow &amp; RAG Automation</button>
@@ -3477,7 +3477,7 @@
               </div>
 
               <div class="live-scope-summary" id="liveScopeSummaryStrip" aria-live="polite">
-                <span class="live-scope-summary-item"><strong>Track:</strong> <span id="summaryTrackValue">Rapid MVP Trial Sprint</span></span>
+                <span class="live-scope-summary-item"><strong>Track:</strong> <span id="summaryTrackValue">Client Test Builds</span></span>
                 <span class="live-scope-summary-item"><strong>Modules:</strong> <span id="summaryModulesCount">0 selected</span></span>
                 <span class="live-scope-summary-item"><strong>Est. Window:</strong> <span id="summaryWindowValue">1–2 Weeks (Sprint)</span></span>
               </div>
@@ -4023,7 +4023,7 @@
             <li class="footer-link-item"><a href="#section-projects">Language Learning Apps</a></li>
             <li class="footer-link-item"><a href="#section-projects">Android Developer Tools</a></li>
             <li class="footer-link-item"><a href="#section-projects">Vercel Micro-Deployments</a></li>
-            <li class="footer-link-item"><a href="#section-me">Trial Sprint Model</a></li>
+            <li class="footer-link-item"><a href="#section-me">Starter Builds Model</a></li>
           </ul>
         </div>
 
@@ -4220,7 +4220,7 @@
         <div class="form-group-row">
           <div class="form-group">
             <label class="form-label" style="color: var(--text-primary);" for="serviceFormTitle">Service Title</label>
-            <input class="form-input" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary);" type="text" id="serviceFormTitle" required placeholder="e.g. Rapid MVP Trial Sprint" />
+            <input class="form-input" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary);" type="text" id="serviceFormTitle" required placeholder="e.g. Client Test Builds" />
           </div>
           <div class="form-group">
             <label class="form-label" style="color: var(--text-primary);" for="serviceFormPopularBadge">Highlight / Popular Badge (Optional)</label>
@@ -4332,7 +4332,7 @@
     const DEFAULT_SERVICES = [
       {
         id: 'srv-1',
-        title: 'Rapid MVP Trial Sprint',
+        title: 'Client Test Builds',
         subtitle: '(Live web or Android app to test a new startup idea)',
         isPopular: false,
         popularBadge: '',
@@ -4798,6 +4798,12 @@
               renderMilestones();
               updatedAny = true;
             }
+            if (Array.isArray(cloudData.deliverables) && cloudData.deliverables.length > 0 && typeof safeMergeClientArrays === 'function') {
+              currentDeliverables = safeMergeClientArrays(currentDeliverables, cloudData.deliverables);
+              saveDeliverables(currentDeliverables);
+              renderDeliverables();
+              updatedAny = true;
+            }
             if (!silent && updatedAny) {
               console.log('[Universal Cloud DB] All sections (services, projects, stories, milestones) synchronized in real time.');
             }
@@ -4859,6 +4865,10 @@
               currentMilestones = json.data;
               saveMilestones(json.data);
               renderMilestones();
+            } else if (section === 'deliverables') {
+              currentDeliverables = json.data;
+              saveDeliverables(json.data);
+              renderDeliverables();
             }
           }
           console.log(`[Universal Cloud DB] ${section} safely merged & persisted to cloud database.`);
@@ -4901,6 +4911,8 @@
       const srv = { ...s };
       const legacyUpgrades = {
         'srv-1': {
+          title: 'Client Test Builds',
+          legacyTitleMatch: 'rapid mvp trial sprint',
           subtitle: '(Live web or Android app to test a new startup idea)',
           legacyMatches: ['unverified hypothesis', 'checkout'],
           description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins and basic visitor tracking so you can test the market right away.',
@@ -4920,6 +4932,9 @@
       };
       const spec = legacyUpgrades[srv.id];
       if (spec) {
+        if (spec.title && (!srv.title || (spec.legacyTitleMatch && srv.title.toLowerCase().includes(spec.legacyTitleMatch)))) {
+          srv.title = spec.title;
+        }
         if (!srv.subtitle) srv.subtitle = spec.subtitle;
         if (srv.description && spec.legacyMatches.some(m => srv.description.toLowerCase().includes(m.toLowerCase()))) {
           srv.description = spec.description;
@@ -5904,13 +5919,13 @@
     }
 
     // --- Unified Enquiries Scope Builder (Firestore Leads + /api/send-scope) ---
-    let activeEnquiryTrack = 'Rapid MVP Trial Sprint';
+    let activeEnquiryTrack = 'Client Test Builds';
     const activeEnquiryModules = new Set();
     let activeEnquiryTimeline = '1–2 Weeks (Sprint)';
 
     function selectEnquiryTrack(btn) {
       if (!btn) return;
-      activeEnquiryTrack = btn.getAttribute('data-track') || 'Rapid MVP Trial Sprint';
+      activeEnquiryTrack = btn.getAttribute('data-track') || 'Client Test Builds';
       document.querySelectorAll('#enquiryTrackPills .scope-pill').forEach(p => {
         p.classList.toggle('active', p === btn);
       });
@@ -6254,7 +6269,7 @@
         role: 'Lead QA / Android Engineering',
         status: 'In Progress',
         targetDate: 'Nov 12, 2026',
-        notes: 'CPU wake-lock telemetry under Android 16 background killers. Self-Paced Testing (Flexible around student exam schedules &bull; No monthly or yearly targets/deadlines &mdash; contribute whenever you have free time).'
+        notes: 'CPU wake-lock telemetry under Android 16 background killers. Self-Paced Testing (Flexible around student exam schedules • No monthly or yearly targets/deadlines — contribute whenever you have free time).'
       },
       {
         id: 'del-2',
@@ -6264,7 +6279,7 @@
         role: 'Lead QA / Android Engineering',
         status: 'Queued',
         targetDate: 'Nov 18, 2026',
-        notes: 'Cold start query benchmarks on physical hardware without WiFi. Self-Paced Testing (Flexible around student exam schedules &bull; No monthly or yearly targets/deadlines &mdash; contribute whenever you have free time).'
+        notes: 'Cold start query benchmarks on physical hardware without WiFi. Self-Paced Testing (Flexible around student exam schedules • No monthly or yearly targets/deadlines — contribute whenever you have free time).'
       },
       {
         id: 'del-3',
@@ -6274,7 +6289,7 @@
         role: 'Linguist & Bilingual Product Reviewer',
         status: 'In Review',
         targetDate: 'Nov 16, 2026',
-        notes: 'It is a German language learning web application. Self-Paced Testing (Flexible around student exam schedules &bull; No monthly or yearly targets/deadlines &mdash; contribute whenever you have free time).'
+        notes: 'It is a German language learning web application. Self-Paced Testing (Flexible around student exam schedules • No monthly or yearly targets/deadlines — contribute whenever you have free time).'
       },
       {
         id: 'del-4',
@@ -6284,7 +6299,7 @@
         role: 'Lead QA & Language Testing',
         status: 'In Progress',
         targetDate: 'Nov 22, 2026',
-        notes: 'A French learning web application with audio feedback. Self-Paced Testing (Flexible around student exam schedules &bull; No monthly or yearly targets/deadlines &mdash; contribute whenever you have free time).'
+        notes: 'A French learning web application with audio feedback. Self-Paced Testing (Flexible around student exam schedules • No monthly or yearly targets/deadlines — contribute whenever you have free time).'
       },
       {
         id: 'del-5',
@@ -6377,7 +6392,7 @@
         const userRole = document.getElementById('dashUserRole');
         if (userAvatar) userAvatar.textContent = session.initials || 'CP';
         if (userName) userName.textContent = session.name || 'Collaborator';
-        if (userRole) userRole.textContent = session.role || 'Venture Partner';
+        if (userRole) userRole.textContent = String(session.role || 'Venture Partner').replace(/&bull;/gi, '•').replace(/&mdash;/gi, '—');
 
         renderDeliverables();
         renderMilestones();
@@ -6417,7 +6432,7 @@
           name: 'Johnny hotbody (nick)',
           shortName: 'Johnny hotbody',
           initials: 'SG',
-          role: 'Lead QA &bull; Android Engineering'
+          role: 'Lead QA • Android Engineering'
         };
       } else if (u === 'gayathri' || u === 'gaya' || u === 'linguist') {
         sessionData = {
@@ -6425,7 +6440,7 @@
           name: 'Gayathri',
           shortName: 'Gayathri',
           initials: 'GA',
-          role: 'Linguist &bull; Bilingual UX Reviewer'
+          role: 'Linguist • Bilingual UX Reviewer'
         };
       } else if (u === 'client' || u === 'partner' || u === 'trial') {
         sessionData = {
@@ -6433,7 +6448,7 @@
           name: 'Venture Client Partner',
           shortName: 'Client',
           initials: 'CP',
-          role: 'Sprint Sponsor &bull; Product Owner'
+          role: 'Sprint Sponsor • Product Owner'
         };
       } else if (u === 'admin') {
         sessionData = {
@@ -6441,7 +6456,7 @@
           name: 'Anandovsky (Admin)',
           shortName: 'Admin',
           initials: 'AN',
-          role: 'Studio Owner &bull; Solo Engineering'
+          role: 'Studio Owner • Solo Engineering'
         };
       } else {
         // Universal guest collaborator
@@ -6467,7 +6482,7 @@
 
       if (authenticateCollaborator(user, pass)) {
         if (errorDiv) errorDiv.style.display = 'none';
-        showToast('Collaborator Vault Unlocked &bull; Welcome ' + user);
+        showToast('Collaborator Vault Unlocked • Welcome ' + user);
       } else {
         if (errorDiv) errorDiv.style.display = 'block';
       }
@@ -6482,7 +6497,7 @@
       if (authenticateCollaborator(user, pass)) {
         if (errorDiv) errorDiv.style.display = 'none';
         closeModal('clientLoginModal');
-        showToast('Vault Unlocked &bull; Opening Dashboard');
+        showToast('Vault Unlocked • Opening Dashboard');
         showDashboardView(true);
       } else {
         if (errorDiv) errorDiv.style.display = 'block';
@@ -6984,18 +6999,22 @@
         if (item.collaborator.includes('Sree')) collabDotClass = 'collab-dot sree';
         if (item.collaborator.includes('Gaya')) collabDotClass = 'collab-dot gaya';
 
+        const cleanDisplayText = (val) => String(val || '')
+          .replace(/&bull;/gi, '•')
+          .replace(/&mdash;/gi, '—');
+
         tr.innerHTML = `
-          <td><strong style="color: var(--text-primary);">${escapeHtml(item.project)}</strong></td>
+          <td><strong style="color: var(--text-primary);">${escapeHtml(cleanDisplayText(item.project))}</strong></td>
           <td>
-            <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 2px;">${escapeHtml(item.title)}</div>
-            <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(item.notes)}</div>
+            <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 2px;">${escapeHtml(cleanDisplayText(item.title))}</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(cleanDisplayText(item.notes))}</div>
           </td>
           <td>
             <div class="collaborator-tag">
               <span class="${collabDotClass}"></span>
-              <span>${escapeHtml(item.collaborator)}</span>
+              <span>${escapeHtml(cleanDisplayText(item.collaborator))}</span>
             </div>
-            <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">${escapeHtml(item.role)}</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">${escapeHtml(cleanDisplayText(item.role))}</div>
           </td>
           <td>
             <span class="${statusBadgeClass}">${escapeHtml(item.status)}</span>
@@ -7038,52 +7057,237 @@
       showToast(item.project + ' status updated to ' + item.status);
     }
 
-    // --- Deliverable Feedback Modal & Email Dispatch ---
+    // --- Deliverable Feedback Modal & Automatic Email Dispatch ---
+    let deliverableReportCloseTimer = null;
+
+    function getActiveQaSessionContext(fallbackName) {
+      const clientSession = (typeof getClientSession === 'function') ? getClientSession() : null;
+      const adminActive = (typeof isAdminLoggedIn === 'function') ? isAdminLoggedIn() : false;
+      const cleanRole = (r) => String(r || '').replace(/&bull;/gi, '•').replace(/&mdash;/gi, '—').trim();
+
+      return {
+        name: (clientSession && clientSession.name) || (adminActive ? 'Anandovsky (Admin)' : (fallbackName || 'Collaborator')),
+        username: (clientSession && clientSession.username) || (adminActive ? 'admin' : 'collaborator'),
+        shortName: (clientSession && clientSession.shortName) || (adminActive ? 'Admin' : (fallbackName || 'Collaborator')),
+        role: cleanRole((clientSession && clientSession.role) || (adminActive ? 'Studio Owner • Solo Engineering' : 'Collaborator QA')),
+        vaultAuthenticated: Boolean(clientSession),
+        adminAuthenticated: adminActive,
+        portalContext: clientSession
+          ? (adminActive ? 'Collaborator Vault + Studio Admin CMS' : 'Collaborator & Client Vault Gate')
+          : (adminActive ? 'Studio Admin CMS' : 'Collaborator Dashboard')
+      };
+    }
+
+    function setDeliverableReportFeedback(type, message) {
+      const banner = document.getElementById('deliverableReportStatusBanner');
+      if (!banner) return;
+      if (!message) {
+        banner.style.display = 'none';
+        banner.textContent = '';
+        return;
+      }
+      if (type === 'success') {
+        banner.style.background = '#ECFDF5';
+        banner.style.borderColor = '#6EE7B7';
+        banner.style.color = '#065F46';
+      } else if (type === 'error') {
+        banner.style.background = '#FEF2F2';
+        banner.style.borderColor = '#FCA5A5';
+        banner.style.color = '#B91C1C';
+      } else {
+        banner.style.background = '#FDFBD4';
+        banner.style.borderColor = '#703800';
+        banner.style.color = '#703800';
+      }
+      banner.textContent = message;
+      banner.style.display = 'block';
+    }
+
     function openDeliverableReportModal() {
+      if (deliverableReportCloseTimer) {
+        clearTimeout(deliverableReportCloseTimer);
+        deliverableReportCloseTimer = null;
+      }
+      const form = document.getElementById('deliverableReportForm');
+      if (form) {
+        delete form.dataset.loggedReportId;
+      }
+      const submitBtn = document.getElementById('deliverableReportSubmitBtn');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.textContent = 'Log Report • Email Anandovsky';
+      }
+      setDeliverableReportFeedback(null, '');
+
       const session = getClientSession();
-      if (session) {
-        const repName = document.getElementById('repCollaboratorName');
-        if (repName) repName.value = session.name;
+      const repName = document.getElementById('repCollaboratorName');
+      if (repName) {
+        if (session && session.name) {
+          repName.value = session.name;
+        } else if (isAdminLoggedIn()) {
+          repName.value = 'Anandovsky (Admin)';
+        }
       }
       openModal('deliverableReportModal');
     }
 
-    function handleDeliverableReportSubmit(e) {
+    async function handleDeliverableReportSubmit(e) {
       e.preventDefault();
-      const project = document.getElementById('repProjectSelect').value;
-      const collaborator = document.getElementById('repCollaboratorName').value.trim();
-      const status = document.getElementById('repStatus').value;
-      const notes = document.getElementById('repNotes').value.trim();
+      const form = document.getElementById('deliverableReportForm');
+      const projectSelect = document.getElementById('repProjectSelect');
+      const statusSelect = document.getElementById('repStatus');
+      const collaboratorInput = document.getElementById('repCollaboratorName');
+      const notesInput = document.getElementById('repNotes');
+      const submitBtn = document.getElementById('deliverableReportSubmitBtn');
 
-      const newId = 'del-' + Date.now();
-      currentDeliverables.unshift({
-        id: newId,
+      const project = projectSelect ? projectSelect.value : '';
+      const projectLabel = (projectSelect && projectSelect.selectedIndex >= 0)
+        ? projectSelect.options[projectSelect.selectedIndex].text
+        : project;
+      const collaborator = collaboratorInput ? collaboratorInput.value.trim() : '';
+      const status = statusSelect ? statusSelect.value : 'Verified';
+      const statusLabel = (statusSelect && statusSelect.selectedIndex >= 0)
+        ? statusSelect.options[statusSelect.selectedIndex].text
+        : status;
+      const notes = notesInput ? notesInput.value.trim() : '';
+
+      if (!project || !collaborator || !notes) {
+        setDeliverableReportFeedback('error', 'Please select a project, enter your reporter name, and include test findings.');
+        showToast('Please complete all QA report fields.');
+        return;
+      }
+
+      const now = new Date();
+      const timestamp = now.toISOString();
+      const formattedTimestamp = now.toLocaleString('en-US', {
+        year: 'numeric', month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        timeZoneName: 'short'
+      });
+      const sessionContext = getActiveQaSessionContext(collaborator);
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.75';
+        submitBtn.textContent = 'Sending QA Report...';
+      }
+      setDeliverableReportFeedback('sending', 'Logging QA report and sending automatic email to Anandovsky...');
+
+      const reportId = (form && form.dataset.loggedReportId) ? form.dataset.loggedReportId : ('del-' + Date.now());
+      const newEntry = {
+        id: reportId,
         project,
         title: project + ' Test Review & Findings (' + collaborator + ')',
         collaborator,
-        role: 'Collaborator QA',
+        role: sessionContext.role || 'Collaborator QA',
         status,
         targetDate: 'Logged Today',
-        notes
-      });
+        notes,
+        timestamp
+      };
+
+      const existingIdx = currentDeliverables.findIndex(item => item.id === reportId);
+      if (existingIdx !== -1) {
+        currentDeliverables[existingIdx] = newEntry;
+      } else {
+        currentDeliverables.unshift(newEntry);
+        if (form) form.dataset.loggedReportId = reportId;
+      }
 
       saveDeliverables(currentDeliverables);
       renderDeliverables();
-      closeModal('deliverableReportModal');
 
-      // Dispatch mailto to anand.com@gmail.com
-      const subject = encodeURIComponent('Deliverable QA Report &bull; ' + project + ' (' + collaborator + ')');
-      const body = encodeURIComponent(
-        'Project: ' + project + '\n' +
-        'Collaborator / Reporter: ' + collaborator + '\n' +
-        'Status: ' + status + '\n\n' +
-        'Findings & Observations:\n' + notes + '\n\n' +
-        '---\nSubmitted via Anandovsky Collaborator Dashboard'
-      );
-      const mailtoUrl = 'mailto:anand.com@gmail.com?subject=' + subject + '&body=' + body;
-      window.location.href = mailtoUrl;
+      const firestorePromise = (typeof window.saveQaReportToFirestore === 'function')
+        ? window.saveQaReportToFirestore({
+            reportId,
+            project,
+            projectLabel,
+            collaborator,
+            status,
+            statusLabel,
+            notes,
+            timestamp,
+            formattedTimestamp,
+            session: sessionContext,
+            source: 'Collaborator QA Review'
+          }).catch(err => {
+            console.warn('[Firestore QA Report Save Warning]', err);
+            return null;
+          })
+        : Promise.resolve(null);
 
-      showToast('Report saved & opening email to anand.com@gmail.com');
+      const cloudSyncPromise = (typeof pushContentToCloud === 'function')
+        ? pushContentToCloud('deliverables', currentDeliverables, {
+            action: 'qa_report',
+            id: reportId,
+            project,
+            collaborator
+          }).catch(err => {
+            console.warn('[Cloud Deliverables Sync Warning]', err);
+            return false;
+          })
+        : Promise.resolve(false);
+
+      const qaEmailPayload = {
+        type: 'qa-report',
+        project,
+        projectLabel,
+        collaborator,
+        status,
+        statusLabel,
+        notes,
+        timestamp,
+        formattedTimestamp,
+        session: sessionContext,
+        source: 'Collaborator QA Review'
+      };
+
+      try {
+        const emailPromise = fetch('/api/send-scope', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(qaEmailPayload)
+        });
+
+        const [, , emailRes] = await Promise.all([firestorePromise, cloudSyncPromise, emailPromise]);
+        const json = await emailRes.json().catch(() => ({}));
+        if (!emailRes.ok || !json.success) {
+          throw new Error((json && json.error) || 'Failed to dispatch QA report email.');
+        }
+
+        if (form) delete form.dataset.loggedReportId;
+        if (notesInput) notesInput.value = '';
+        if (submitBtn) {
+          submitBtn.textContent = 'Sent & Logged ✓';
+          submitBtn.style.opacity = '1';
+        }
+        setDeliverableReportFeedback('success', 'QA report logged and emailed automatically to Anandovsky (anand.com@gmail.com).');
+        showToast('QA report logged & emailed to anand.com@gmail.com');
+
+        deliverableReportCloseTimer = setTimeout(() => {
+          closeModal('deliverableReportModal');
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Log Report • Email Anandovsky';
+          }
+          setDeliverableReportFeedback(null, '');
+        }, 1200);
+      } catch (err) {
+        console.warn('[QA Report Email Error]', err);
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          submitBtn.textContent = 'Retry Log & Email Anandovsky';
+        }
+        setDeliverableReportFeedback(
+          'error',
+          'Report saved to Deliverables Log, but automatic email failed: ' +
+            (err && err.message ? err.message : 'Network error') +
+            '. Click retry to send email.'
+        );
+        showToast('Report logged locally, but email failed — please retry.');
+      }
     }
 
     // --- APK Download Simulator ---
@@ -7228,7 +7432,7 @@
       <h3 class="modal-title" style="text-align: left; margin-bottom: 6px;">Submit Deliverable Note / QA Review</h3>
       <p class="modal-desc" style="text-align: left; margin-bottom: 20px;">Send a test log update, benchmark confirmation, or blocker directly to Anandovsky.</p>
 
-      <form onsubmit="handleDeliverableReportSubmit(event)" style="display: flex; flex-direction: column; gap: 14px; text-align: left;">
+      <form id="deliverableReportForm" onsubmit="handleDeliverableReportSubmit(event)" style="display: flex; flex-direction: column; gap: 14px; text-align: left;">
         <div class="form-group">
           <label class="form-label" style="color: var(--text-primary);" for="repProjectSelect">Target Project</label>
           <select class="form-select" id="repProjectSelect" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary);" required>
@@ -7254,9 +7458,10 @@
           <label class="form-label" style="color: var(--text-primary);" for="repNotes">Test Findings &amp; Observations</label>
           <textarea class="form-textarea" style="background: #FAF7F2; border: 1px solid var(--border-medium); color: var(--text-primary); min-height: 90px;" id="repNotes" required placeholder="Detail battery telemetry, frame drops, phonetic audio accuracy, or verification details..."></textarea>
         </div>
+        <div id="deliverableReportStatusBanner" style="display: none; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid #703800; background: #FDFBD4; color: #703800; font-size: 0.84rem; font-weight: 600; line-height: 1.45;"></div>
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
           <button type="button" class="filter-pill" onclick="closeModal('deliverableReportModal')" style="padding: 9px 18px;">Cancel</button>
-          <button type="submit" class="form-submit-btn" style="padding: 9px 22px;">Log Report &bull; Email Anandovsky</button>
+          <button type="submit" id="deliverableReportSubmitBtn" class="form-submit-btn" style="padding: 9px 22px;">Log Report &bull; Email Anandovsky</button>
         </div>
       </form>
     </div>
@@ -7438,6 +7643,15 @@
       const leadsCol = collection(firestoreDb, 'leads');
       const docRef = await addDoc(leadsCol, {
         ...leadData,
+        createdAt: serverTimestamp()
+      });
+      return docRef.id;
+    };
+
+    window.saveQaReportToFirestore = async function(reportData) {
+      const qaCol = collection(firestoreDb, 'qa_reports');
+      const docRef = await addDoc(qaCol, {
+        ...reportData,
         createdAt: serverTimestamp()
       });
       return docRef.id;

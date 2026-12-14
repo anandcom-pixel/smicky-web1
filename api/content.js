@@ -5,7 +5,7 @@
 const DEFAULT_SERVICES = [
       {
         id: 'srv-1',
-        title: 'Rapid MVP Trial Sprint',
+        title: 'Client Test Builds',
         subtitle: '(Live web or Android app to test a new startup idea)',
         isPopular: false,
         popularBadge: '',
@@ -384,6 +384,8 @@ function normalizeServices(list) {
   if (!Array.isArray(list)) return list;
   const legacyUpgrades = {
     'srv-1': {
+      title: 'Client Test Builds',
+      legacyTitleMatch: 'rapid mvp trial sprint',
       subtitle: '(Live web or Android app to test a new startup idea)',
       legacyMatches: ['unverified hypothesis', 'checkout'],
       description: 'Turn your idea into a working web or mobile product in under 3 weeks—complete with user logins and basic visitor tracking so you can test the market right away.',
@@ -406,6 +408,9 @@ function normalizeServices(list) {
     const srv = { ...item };
     const spec = legacyUpgrades[srv.id];
     if (spec) {
+      if (spec.title && (!srv.title || (spec.legacyTitleMatch && srv.title.toLowerCase().includes(spec.legacyTitleMatch)))) {
+        srv.title = spec.title;
+      }
       if (!srv.subtitle) srv.subtitle = spec.subtitle;
       if (srv.description && spec.legacyMatches.some(m => srv.description.toLowerCase().includes(m.toLowerCase()))) {
         srv.description = spec.description;
