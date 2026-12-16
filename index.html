@@ -3498,6 +3498,17 @@
                 <textarea class="form-textarea" id="enquiryDetails" name="details" required placeholder="Brief overview of your concept, goals, or existing codebase..."></textarea>
               </div>
 
+              <!-- Invisible Honeypot Field (Off-screen, not display:none) -->
+              <div style="position: fixed; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none;" aria-hidden="true">
+                <label for="enquiryCompanyWebsite">Company Website</label>
+                <input type="text" id="enquiryCompanyWebsite" name="company_website" tabindex="-1" autocomplete="off" value="" />
+              </div>
+
+              <!-- Optional Cloudflare Turnstile Widget (Light Theme, shown only when configured) -->
+              <div id="enquiryTurnstileWrap" style="display: none; margin-top: 2px;">
+                <div id="enquiryTurnstileWidget"></div>
+              </div>
+
               <button type="submit" id="directEnquirySubmitBtn" class="form-submit-btn" style="width: 100%; margin-top: 2px;">
                 <span>Submit Enquiry &amp; Scope</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
@@ -5973,14 +5984,271 @@
       if (windowEl) windowEl.textContent = estWindow;
     }
 
+    // --- Enquiries Scope Builder Anti-Spam Layers ---
+    const ENQUIRY_MIN_FILL_MS = 3000;
+    const ENQUIRY_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+    const ENQUIRY_RATE_LIMIT_MAX = 2;
+    const ENQUIRY_RATE_LIMIT_KEY = 'anandovsky_enquiry_submissions_v1';
+    let enquiryFormLoadedAt = Date.now();
+    let enquiryFallbackTimestamps = [];
+    let enquiryTurnstileWidgetId = null;
+    let enquiryTurnstileEnabled = false;
+
+    function getRecentEnquiryTimestamps() {
+      const cutoff = Date.now() - ENQUIRY_RATE_LIMIT_WINDOW_MS;
+      try {
+        const raw = localStorage.getItem(ENQUIRY_RATE_LIMIT_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const active = Array.isArray(parsed)
+          ? parsed.filter(ts => typeof ts === 'number' && ts > cutoff)
+          : [];
+        localStorage.setItem(ENQUIRY_RATE_LIMIT_KEY, JSON.stringify(active));
+        return active;
+      } catch (err) {
+        enquiryFallbackTimestamps = enquiryFallbackTimestamps.filter(ts => ts > cutoff);
+        return enquiryFallbackTimestamps;
+      }
+    }
+
+    function recordClientEnquirySubmission() {
+      const now = Date.now();
+      const active = getRecentEnquiryTimestamps();
+      active.push(now);
+      try {
+        localStorage.setItem(ENQUIRY_RATE_LIMIT_KEY, JSON.stringify(active));
+      } catch (err) {
+        enquiryFallbackTimestamps = active;
+      }
+    }
+
+    function isEnquiryTokenGibberish(rawToken, field) {
+      const token = rawToken.replace(/^[^a-zA-Z0-9\u00C0-\uFFFF]+|[^a-zA-Z0-9\u00C0-\uFFFF]+$/g, '');
+      if (!token) return false;
+      if (/^https?:\/\//i.test(rawToken) || /^www\./i.test(rawToken) || rawToken.includes('@')) {
+        return false;
+      }
+      if (/[\u00C0-\u024F\u0400-\uFFFF]/.test(token)) {
+        return false;
+      }
+
+      if (field === 'name') {
+        const digitCount = (token.match(/\d/g) || []).length;
+        if (token.length >= 6 && (digitCount >= 3 || /\d.*[a-zA-Z].*\d/.test(token))) {
+          return true;
+        }
+      }
+
+      const lettersOnly = token.replace(/[^a-zA-Z]/g, '');
+      if (lettersOnly.length < 6) return false;
+
+      if (lettersOnly.length <= 6 && lettersOnly === lettersOnly.toUpperCase()) {
+        return false;
+      }
+
+      const lowerToUpper = (lettersOnly.match(/[a-z][A-Z]/g) || []).length;
+      if (lowerToUpper >= 3) {
+        return true;
+      }
+
+      const vowelCount = (lettersOnly.match(/[aeiouyAEIOUY]/g) || []).length;
+      const vowelRatio = vowelCount / lettersOnly.length;
+
+      if (vowelCount === 0) return true;
+      if (/[^aeiouyAEIOUY]{7,}/.test(lettersOnly)) return true;
+      if (/[^aeiouyAEIOUY]{6,}/.test(lettersOnly) && vowelRatio < 0.2) return true;
+      if (lettersOnly.length >= 10 && vowelRatio < 0.18) return true;
+
+      return false;
+    }
+
+    function isEnquiryTextGibberish(text, field) {
+      if (/([a-zA-Z0-9])\1{4,}/.test(text)) {
+        return true;
+      }
+      const trimmed = text.trim();
+      if (field === 'name' && !trimmed.includes(' ') && trimmed.length >= 22) {
+        return true;
+      }
+      if (
+        field === 'notes' &&
+        !trimmed.includes(' ') &&
+        !/^https?:\/\//i.test(trimmed) &&
+        !/^www\./i.test(trimmed) &&
+        trimmed.length >= 14
+      ) {
+        return true;
+      }
+
+      const rawTokens = trimmed.split(/\s+/).filter(Boolean);
+      const tokens = field === 'notes'
+        ? rawTokens.flatMap(t => (/^https?:\/\//i.test(t) || /^www\./i.test(t) || t.includes('@')) ? [t] : t.split(/[\/,;:|]+/))
+        : rawTokens;
+
+      if (field === 'name') {
+        return tokens.some(tok => isEnquiryTokenGibberish(tok, 'name'));
+      }
+
+      const longTokens = tokens.filter(t => t.replace(/[^a-zA-Z0-9]/g, '').length >= 6);
+      if (longTokens.length === 0) return false;
+      const flaggedCount = longTokens.filter(tok => isEnquiryTokenGibberish(tok, 'notes')).length;
+      return flaggedCount / longTokens.length > 0.5;
+    }
+
+    function validateEnquiryFormInput({ name, email, projectDetails }) {
+      if (!name || name.length < 2 || name.length > 100) {
+        return 'Please enter your name (2–100 characters).';
+      }
+      if ((name.match(/[a-zA-Z\u00C0-\u024F\u0400-\uFFFF]/g) || []).length < 2) {
+        return 'Please enter a valid name using letters.';
+      }
+      if (/https?:\/\/|www\./i.test(name) || name.includes('@')) {
+        return 'Please enter your name without links or email addresses.';
+      }
+      if (isEnquiryTextGibberish(name, 'name')) {
+        return 'Please enter a valid name rather than random characters.';
+      }
+
+      if (!email || email.length > 160 || /\s/.test(email)) {
+        return 'Please enter a valid email address.';
+      }
+      const emailMatch = email.match(/^([^\s@]+)@([^\s@]+\.([a-zA-Z]{2,}))$/);
+      if (!emailMatch || emailMatch[1].length > 64 || emailMatch[2].includes('..')) {
+        return 'Please enter a valid email address.';
+      }
+
+      if (!projectDetails || projectDetails.length < 4 || projectDetails.length > 3000) {
+        return 'Please add brief project notes (4–3000 characters).';
+      }
+      if ((projectDetails.match(/[a-zA-Z\u00C0-\u024F\u0400-\uFFFF]/g) || []).length < 2) {
+        return 'Please describe your project using readable words.';
+      }
+      if (isEnquiryTextGibberish(projectDetails, 'notes')) {
+        return 'Project notes look like random characters. Please describe your project briefly.';
+      }
+
+      return null;
+    }
+
+    function setDirectEnquiryStatus(kind, message) {
+      const confirmBanner = document.getElementById('directEnquiryConfirmation');
+      const confirmText = document.getElementById('directEnquiryConfirmationText');
+      if (!confirmBanner || !confirmText) return;
+      const iconSvg = confirmBanner.querySelector('svg');
+
+      if (kind === 'success') {
+        confirmBanner.style.background = '#ECFDF5';
+        confirmBanner.style.borderColor = '#6EE7B7';
+        confirmBanner.style.color = '#065F46';
+        if (iconSvg) iconSvg.setAttribute('stroke', '#059669');
+      } else if (kind === 'warning') {
+        confirmBanner.style.background = '#FAF7F2';
+        confirmBanner.style.borderColor = '#895129';
+        confirmBanner.style.color = '#703800';
+        if (iconSvg) iconSvg.setAttribute('stroke', '#895129');
+      } else {
+        confirmBanner.style.background = '#FEF2F2';
+        confirmBanner.style.borderColor = '#FCA5A5';
+        confirmBanner.style.color = '#B91C1C';
+        if (iconSvg) iconSvg.setAttribute('stroke', '#B91C1C');
+      }
+
+      confirmText.textContent = message;
+      confirmBanner.style.display = 'flex';
+    }
+
+    async function initEnquiryTurnstile() {
+      const wrap = document.getElementById('enquiryTurnstileWrap');
+      const container = document.getElementById('enquiryTurnstileWidget');
+      if (!wrap || !container) return;
+
+      let siteKey = (window.NEXT_PUBLIC_TURNSTILE_SITE_KEY || window.TURNSTILE_SITE_KEY || '').trim();
+      if (!siteKey) {
+        try {
+          const res = await fetch('/api/send-scope', { method: 'GET' });
+          if (res.ok) {
+            const cfg = await res.json().catch(() => ({}));
+            if (cfg && cfg.turnstileEnabled && cfg.turnstileSiteKey) {
+              siteKey = String(cfg.turnstileSiteKey).trim();
+            }
+          }
+        } catch (err) {
+          // Turnstile stays inactive when endpoint or env key is unavailable
+        }
+      }
+
+      if (!siteKey) return;
+      enquiryTurnstileEnabled = true;
+      wrap.style.display = 'block';
+
+      const renderWidget = () => {
+        if (!window.turnstile || enquiryTurnstileWidgetId !== null) return;
+        enquiryTurnstileWidgetId = window.turnstile.render(container, {
+          sitekey: siteKey,
+          theme: 'light'
+        });
+      };
+
+      if (window.turnstile) {
+        renderWidget();
+        return;
+      }
+
+      if (!document.querySelector('script[data-turnstile-api="1"]')) {
+        window.__onTurnstileEnquiryLoad = renderWidget;
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__onTurnstileEnquiryLoad';
+        s.async = true;
+        s.defer = true;
+        s.setAttribute('data-turnstile-api', '1');
+        document.head.appendChild(s);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        enquiryFormLoadedAt = Date.now();
+        initEnquiryTurnstile();
+      });
+    } else {
+      initEnquiryTurnstile();
+    }
+
     async function handleDirectEnquirySubmit(e) {
       e.preventDefault();
       const nameInput = document.getElementById('enquiryName');
       const emailInput = document.getElementById('enquiryEmail');
       const detailsInput = document.getElementById('enquiryDetails');
+      const honeypotInput = document.getElementById('enquiryCompanyWebsite');
       const submitBtn = document.getElementById('directEnquirySubmitBtn');
       const confirmBanner = document.getElementById('directEnquiryConfirmation');
-      const confirmText = document.getElementById('directEnquiryConfirmationText');
+
+      // Layer 1: Honeypot check (silently abort without Firestore write or email)
+      const honeypotVal = honeypotInput ? honeypotInput.value.trim() : '';
+      if (honeypotVal.length > 0) {
+        setDirectEnquiryStatus('success', 'Enquiry & scope submitted! A confirmation has been dispatched to Anand.');
+        const formEl = document.getElementById('directEnquiryForm');
+        if (formEl) formEl.reset();
+        return;
+      }
+
+      // Layer 2a: Minimum fill-time check (3 seconds)
+      const elapsedMs = Date.now() - enquiryFormLoadedAt;
+      if (elapsedMs < ENQUIRY_MIN_FILL_MS) {
+        const msg = 'Please take a moment to review your enquiry details before submitting.';
+        setDirectEnquiryStatus('warning', msg);
+        if (typeof showToast === 'function') showToast(msg);
+        return;
+      }
+
+      // Layer 2b: Client cooldown rate limiting (max 2 submissions per 10 minutes)
+      const recentSubmissions = getRecentEnquiryTimestamps();
+      if (recentSubmissions.length >= ENQUIRY_RATE_LIMIT_MAX) {
+        const waitMins = Math.max(1, Math.ceil((recentSubmissions[0] + ENQUIRY_RATE_LIMIT_WINDOW_MS - Date.now()) / 60000));
+        const msg = `Rate limit reached (max 2 enquiries per 10 minutes). Please wait ~${waitMins} minute(s) or email anand.com@gmail.com directly.`;
+        setDirectEnquiryStatus('warning', msg);
+        if (typeof showToast === 'function') showToast('Please wait a few minutes before sending another enquiry.');
+        return;
+      }
 
       const name = nameInput ? nameInput.value.trim() : '';
       const email = emailInput ? emailInput.value.trim() : '';
@@ -5992,11 +6260,24 @@
       const estimatedWindow = windowEl ? windowEl.textContent : timeline;
       const timestamp = new Date().toISOString();
 
-      if (!name || !email || !projectDetails) {
-        if (typeof showToast === 'function') {
-          showToast('Please complete your name, email, and project notes.');
-        }
+      // Layer 3: Field, email & gibberish validation
+      const validationError = validateEnquiryFormInput({ name, email, projectDetails });
+      if (validationError) {
+        setDirectEnquiryStatus('warning', validationError);
+        if (typeof showToast === 'function') showToast(validationError);
         return;
+      }
+
+      // Layer 4: Optional Turnstile verification
+      let turnstileToken = '';
+      if (enquiryTurnstileEnabled && window.turnstile && enquiryTurnstileWidgetId !== null) {
+        turnstileToken = window.turnstile.getResponse(enquiryTurnstileWidgetId) || '';
+        if (!turnstileToken) {
+          const msg = 'Please complete the human verification check below before submitting.';
+          setDirectEnquiryStatus('warning', msg);
+          if (typeof showToast === 'function') showToast(msg);
+          return;
+        }
       }
 
       if (confirmBanner) confirmBanner.style.display = 'none';
@@ -6016,67 +6297,64 @@
         deliverables: selectedModules.length > 0 ? selectedModules.join('\n') : service,
         estimatedScope: `${service} (${estimatedWindow})`,
         notes: projectDetails,
-        source: 'Enquiries Scope Builder'
+        source: 'Enquiries Scope Builder',
+        company_website: honeypotVal,
+        formElapsedMs: elapsedMs,
+        ...(turnstileToken ? { turnstileToken } : {})
       };
 
       try {
-        if (typeof window.saveScopeLeadToFirestore !== 'function') {
-          await new Promise(r => setTimeout(r, 700));
-        }
-
-        const firestorePromise = (typeof window.saveScopeLeadToFirestore === 'function')
-          ? window.saveScopeLeadToFirestore({
-              name,
-              email,
-              service,
-              selectedModules,
-              timeline: estimatedWindow,
-              projectDetails,
-              timestamp,
-              source: 'Enquiries Scope Builder'
-            }).catch(err => {
-              console.warn('[Firestore Enquiry Save Warning]', err);
-              return null;
-            })
-          : Promise.resolve(null);
-
-        const emailPromise = fetch('/api/send-scope', {
+        const emailRes = await fetch('/api/send-scope', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(leadData)
         });
-
-        const [, emailRes] = await Promise.all([firestorePromise, emailPromise]);
         const json = await emailRes.json().catch(() => ({}));
         if (!emailRes.ok || !json.success) {
           throw new Error((json && json.error) || 'Failed to send enquiry email.');
         }
 
-        if (confirmBanner && confirmText) {
-          confirmBanner.style.background = '#ECFDF5';
-          confirmBanner.style.borderColor = '#6EE7B7';
-          confirmBanner.style.color = '#065F46';
-          confirmText.textContent = 'Enquiry & scope submitted! A confirmation has been dispatched to Anand.';
-          confirmBanner.style.display = 'flex';
+        if (typeof window.saveScopeLeadToFirestore !== 'function') {
+          await new Promise(r => setTimeout(r, 700));
         }
+        if (typeof window.saveScopeLeadToFirestore === 'function') {
+          await window.saveScopeLeadToFirestore({
+            name,
+            email,
+            service,
+            selectedModules,
+            timeline: estimatedWindow,
+            projectDetails,
+            timestamp,
+            source: 'Enquiries Scope Builder'
+          }).catch(err => {
+            console.warn('[Firestore Enquiry Save Warning]', err);
+            return null;
+          });
+        }
+
+        recordClientEnquirySubmission();
+
+        setDirectEnquiryStatus('success', 'Enquiry & scope submitted! A confirmation has been dispatched to Anand.');
         if (typeof showToast === 'function') {
           showToast('Enquiry & scope submitted to Anand!');
         }
         const formEl = document.getElementById('directEnquiryForm');
         if (formEl) formEl.reset();
+        enquiryFormLoadedAt = Date.now();
+        if (enquiryTurnstileEnabled && window.turnstile && enquiryTurnstileWidgetId !== null) {
+          window.turnstile.reset(enquiryTurnstileWidgetId);
+        }
         activeEnquiryModules.clear();
         document.querySelectorAll('#enquiryModuleChips .scope-chip').forEach(c => c.classList.remove('active'));
         updateLiveScopeSummary();
         if (isAdminLoggedIn()) loadRecentScopeLeads();
       } catch (err) {
         console.warn('[Enquiry Send Error]', err);
-        if (confirmBanner && confirmText) {
-          confirmBanner.style.background = '#FEF2F2';
-          confirmBanner.style.borderColor = '#FCA5A5';
-          confirmBanner.style.color = '#B91C1C';
-          confirmText.textContent = 'Unable to send enquiry right now: ' + (err && err.message ? err.message : 'Please try copying anand.com@gmail.com below.');
-          confirmBanner.style.display = 'flex';
-        }
+        setDirectEnquiryStatus(
+          'error',
+          'Unable to send enquiry right now: ' + (err && err.message ? err.message : 'Please try copying anand.com@gmail.com below.')
+        );
         if (typeof showToast === 'function') {
           showToast('Could not dispatch enquiry email. Please check details and retry.');
         }

@@ -3,6 +3,195 @@
 
 import nodemailer from 'nodemailer';
 
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 2;
+const MIN_FILL_TIME_MS = 3000;
+const ipSubmissionLog = new Map();
+
+function getClientIp(req) {
+  const forwarded = req.headers && req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim();
+  }
+  if (Array.isArray(forwarded) && forwarded.length > 0) {
+    return String(forwarded[0]).trim();
+  }
+  return (
+    (req.headers && req.headers['x-real-ip']) ||
+    (req.socket && req.socket.remoteAddress) ||
+    'unknown'
+  );
+}
+
+function checkIpRateLimit(ip) {
+  const now = Date.now();
+  const cutoff = now - RATE_LIMIT_WINDOW_MS;
+  for (const [key, timestamps] of ipSubmissionLog.entries()) {
+    const active = timestamps.filter(ts => ts > cutoff);
+    if (active.length === 0) {
+      ipSubmissionLog.delete(key);
+    } else {
+      ipSubmissionLog.set(key, active);
+    }
+  }
+  const recent = ipSubmissionLog.get(ip) || [];
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    const retryAfterSec = Math.max(1, Math.ceil((recent[0] + RATE_LIMIT_WINDOW_MS - now) / 1000));
+    return { allowed: false, retryAfterSec };
+  }
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function recordIpSubmission(ip) {
+  const now = Date.now();
+  const cutoff = now - RATE_LIMIT_WINDOW_MS;
+  const recent = (ipSubmissionLog.get(ip) || []).filter(ts => ts > cutoff);
+  recent.push(now);
+  ipSubmissionLog.set(ip, recent);
+}
+
+function isTokenLikelyGibberish(rawToken, field) {
+  const token = rawToken.replace(/^[^a-zA-Z0-9\u00C0-\uFFFF]+|[^a-zA-Z0-9\u00C0-\uFFFF]+$/g, '');
+  if (!token) return false;
+  if (/^https?:\/\//i.test(rawToken) || /^www\./i.test(rawToken) || rawToken.includes('@')) {
+    return false;
+  }
+  // Skip non-ASCII scripts so international client names/notes aren't falsely flagged
+  if (/[\u00C0-\u024F\u0400-\uFFFF]/.test(token)) {
+    return false;
+  }
+
+  if (field === 'name') {
+    const digitCount = (token.match(/\d/g) || []).length;
+    if (token.length >= 6 && (digitCount >= 3 || /\d.*[a-zA-Z].*\d/.test(token))) {
+      return true;
+    }
+  }
+
+  const lettersOnly = token.replace(/[^a-zA-Z]/g, '');
+  if (lettersOnly.length < 6) return false;
+
+  // Allow short uppercase technical acronyms (e.g. HTTPS, MYSQL)
+  if (lettersOnly.length <= 6 && lettersOnly === lettersOnly.toUpperCase()) {
+    return false;
+  }
+
+  const lowerToUpper = (lettersOnly.match(/[a-z][A-Z]/g) || []).length;
+  if (lowerToUpper >= 3) {
+    return true;
+  }
+
+  const vowelCount = (lettersOnly.match(/[aeiouyAEIOUY]/g) || []).length;
+  const vowelRatio = vowelCount / lettersOnly.length;
+
+  if (vowelCount === 0) {
+    return true;
+  }
+
+  if (/[^aeiouyAEIOUY]{7,}/.test(lettersOnly)) {
+    return true;
+  }
+
+  if (/[^aeiouyAEIOUY]{6,}/.test(lettersOnly) && vowelRatio < 0.2) {
+    return true;
+  }
+
+  if (lettersOnly.length >= 10 && vowelRatio < 0.18) {
+    return true;
+  }
+
+  return false;
+}
+
+function isTextLikelyGibberish(text, field) {
+  if (/([a-zA-Z0-9])\1{4,}/.test(text)) {
+    return true;
+  }
+
+  const trimmed = text.trim();
+  if (field === 'name' && !trimmed.includes(' ') && trimmed.length >= 22) {
+    return true;
+  }
+  if (
+    field === 'notes' &&
+    !trimmed.includes(' ') &&
+    !/^https?:\/\//i.test(trimmed) &&
+    !/^www\./i.test(trimmed) &&
+    trimmed.length >= 14
+  ) {
+    return true;
+  }
+
+  const rawTokens = trimmed.split(/\s+/).filter(Boolean);
+  const tokens = field === 'notes'
+    ? rawTokens.flatMap(t => (/^https?:\/\//i.test(t) || /^www\./i.test(t) || t.includes('@')) ? [t] : t.split(/[\/,;:|]+/))
+    : rawTokens;
+
+  if (field === 'name') {
+    return tokens.some(tok => isTokenLikelyGibberish(tok, 'name'));
+  }
+
+  const longTokens = tokens.filter(t => t.replace(/[^a-zA-Z0-9]/g, '').length >= 6);
+  if (longTokens.length === 0) return false;
+  const flaggedCount = longTokens.filter(tok => isTokenLikelyGibberish(tok, 'notes')).length;
+  return flaggedCount / longTokens.length > 0.5;
+}
+
+function validateEnquiryFields({ name, email, notes }) {
+  if (!name || name.length < 2 || name.length > 100) {
+    return 'Please enter a valid name (2–100 characters).';
+  }
+  if ((name.match(/[a-zA-Z\u00C0-\u024F\u0400-\uFFFF]/g) || []).length < 2) {
+    return 'Please enter your name using valid letters.';
+  }
+  if (/https?:\/\/|www\./i.test(name) || name.includes('@')) {
+    return 'Name cannot contain a URL or email address.';
+  }
+  if (isTextLikelyGibberish(name, 'name')) {
+    return 'Please enter a real name (random character strings are not accepted).';
+  }
+
+  if (!email || email.length > 160 || /\s/.test(email)) {
+    return 'Please enter a valid email address.';
+  }
+  const emailMatch = email.match(/^([^\s@]+)@([^\s@]+\.([a-zA-Z]{2,}))$/);
+  if (!emailMatch || emailMatch[1].length > 64 || emailMatch[2].includes('..')) {
+    return 'Please enter a valid email address.';
+  }
+
+  if (!notes || notes.length < 4 || notes.length > 3000) {
+    return 'Please provide a brief project description (4–3000 characters).';
+  }
+  if ((notes.match(/[a-zA-Z\u00C0-\u024F\u0400-\uFFFF]/g) || []).length < 2) {
+    return 'Please describe your project using readable words.';
+  }
+  if (isTextLikelyGibberish(notes, 'notes')) {
+    return 'Project notes look like random characters. Please describe your project briefly in plain language.';
+  }
+
+  return null;
+}
+
+async function verifyTurnstileToken(secret, token, remoteIp) {
+  const params = new URLSearchParams({
+    secret,
+    response: token
+  });
+  if (remoteIp && remoteIp !== 'unknown') {
+    params.set('remoteip', remoteIp);
+  }
+  const resp = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: params
+  });
+  if (!resp.ok) {
+    return false;
+  }
+  const data = await resp.json().catch(() => ({}));
+  return Boolean(data && data.success);
+}
+
 function escapeHtml(str) {
   if (!str) return '';
   return String(str)
@@ -171,11 +360,24 @@ function buildQaReportEmail(body) {
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
     return sendJson(res, 200, { ok: true });
+  }
+
+  if (req.method === 'GET') {
+    const turnstileSiteKey = (
+      process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+      process.env.TURNSTILE_SITE_KEY ||
+      ''
+    ).trim();
+    return sendJson(res, 200, {
+      ok: true,
+      turnstileEnabled: Boolean(turnstileSiteKey),
+      turnstileSiteKey: turnstileSiteKey || null
+    });
   }
 
   if (req.method !== 'POST') {
@@ -183,23 +385,49 @@ export default async function handler(req, res) {
   }
 
   try {
-    if (!process.env.GMAIL_APP_PASSWORD) {
-      return sendJson(res, 500, {
-        success: false,
-        error: 'GMAIL_APP_PASSWORD environment variable is not configured.'
-      });
-    }
-
     const body = await readBody(req);
-    const transporter = createGmailTransporter();
 
     if (body.type === 'qa-report' || body.reportType === 'qa-report') {
+      if (!process.env.GMAIL_APP_PASSWORD) {
+        return sendJson(res, 500, {
+          success: false,
+          error: 'GMAIL_APP_PASSWORD environment variable is not configured.'
+        });
+      }
       const built = buildQaReportEmail(body);
       if (built.error) {
         return sendJson(res, 400, { success: false, error: built.error });
       }
+      const transporter = createGmailTransporter();
       await transporter.sendMail(built.mailOptions);
       return sendJson(res, 200, { success: true, type: 'qa-report' });
+    }
+
+    // Layer 1: Server-side honeypot check (silently accept without sending email)
+    const honeypotValue = String(
+      body.company_website || body.fax_number || body._hp || ''
+    ).trim();
+    if (honeypotValue.length > 0) {
+      return sendJson(res, 200, { success: true });
+    }
+
+    // Layer 2a: Minimum fill-time check (reject instant bot posts)
+    if (typeof body.formElapsedMs === 'number' && body.formElapsedMs < MIN_FILL_TIME_MS) {
+      return sendJson(res, 400, {
+        success: false,
+        error: 'Please take a few seconds to review your enquiry before submitting.'
+      });
+    }
+
+    // Layer 2b: Server IP rate limit (max 2 submissions per 10 minutes per IP)
+    const clientIp = getClientIp(req);
+    const rateCheck = checkIpRateLimit(clientIp);
+    if (!rateCheck.allowed) {
+      res.setHeader('Retry-After', String(rateCheck.retryAfterSec));
+      return sendJson(res, 429, {
+        success: false,
+        error: 'Too many enquiries submitted recently. Please wait a few minutes before trying again.'
+      });
     }
 
     const submitterName = String(body.name || body.clientName || '').trim();
@@ -214,12 +442,46 @@ export default async function handler(req, res) {
     const notes = String(body.projectDetails || body.notes || body.projectNotes || '').trim();
     const source = String(body.source || (service && selectedModules.length === 0 ? 'Direct Founder Channel' : 'Enquiries Scope Builder')).trim();
 
-    if (!submitterName || !submitterEmail) {
+    // Layer 3: Content & gibberish validation
+    const validationError = validateEnquiryFields({
+      name: submitterName,
+      email: submitterEmail,
+      notes
+    });
+    if (validationError) {
       return sendJson(res, 400, {
         success: false,
-        error: 'Missing required submitter name or email.'
+        error: validationError
       });
     }
+
+    // Layer 4: Optional Cloudflare Turnstile verification (active when TURNSTILE_SECRET_KEY is set)
+    const turnstileSecret = (process.env.TURNSTILE_SECRET_KEY || '').trim();
+    if (turnstileSecret) {
+      const turnstileToken = String(body.turnstileToken || body['cf-turnstile-response'] || '').trim();
+      if (!turnstileToken) {
+        return sendJson(res, 400, {
+          success: false,
+          error: 'Please complete the human verification check and try again.'
+        });
+      }
+      const turnstileOk = await verifyTurnstileToken(turnstileSecret, turnstileToken, clientIp);
+      if (!turnstileOk) {
+        return sendJson(res, 403, {
+          success: false,
+          error: 'Verification check could not be confirmed. Please retry.'
+        });
+      }
+    }
+
+    if (!process.env.GMAIL_APP_PASSWORD) {
+      return sendJson(res, 500, {
+        success: false,
+        error: 'GMAIL_APP_PASSWORD environment variable is not configured.'
+      });
+    }
+
+    const transporter = createGmailTransporter();
 
     const modulesText = selectedModules.length > 0
       ? selectedModules.join(', ')
@@ -306,6 +568,8 @@ export default async function handler(req, res) {
       text: textBody,
       html: htmlBody
     });
+
+    recordIpSubmission(clientIp);
 
     return sendJson(res, 200, { success: true });
   } catch (err) {
